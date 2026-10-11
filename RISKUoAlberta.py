@@ -102,6 +102,7 @@ while draw:
             highroller=player
         elif np.sum(roll)==highroll:
             highroller=[player,highroller]
+        print(f"{player.getName()} rolled a {np.sum(roll)}")
         
         
 
