@@ -1,9 +1,11 @@
 from PIL import Image
 import random
-
 import matplotlib.pyplot as plt
+from risk_func import *
 
-img = Image.open('/Users/rudrapatel/Downloads/WhatsApp Image 2026-10-10 at 16.37.30.jpeg')
+
+#map gen
+img = Image.open('map.jpeg')
 plt.margins(x=0,y=0)
 plt.imshow(img)
 
@@ -55,110 +57,52 @@ plt.yticks([])
 
 plt.show()
 
-def roll():
-    roll1 = random.randint(1,6)
-    roll2 = random.randint(1,6)
-    return(roll1,roll2)
+
+
+colors=["r","b","k","g","y","w"]
+players=[]
 Troopspp = 40
-
-
 No_players = int(input("How many payers are playing(2-6 allowed)?\n"))
+while not(2 <= No_players <= 6):
+    No_players = int(input("Invalid number of players, please enter again\n"))
 
-player1 = ""
-player2 = ""
-player3 = ""
-player4 = ""
-player5 = ""
-player6 = ""
-play = True
-while play:
-    if 2<= No_players <=6:
-        play = False
-        if No_players == 2:
-            print("Each player gets %i troops" %Troopspp)
-            player1 = input("Player 1 Name:\n")
-            player2 = input("Player 2 Name:\n")
-        elif No_players == 3:
-            print("Each player gets %i troops" %(Troopspp - 5))
-            player1 = input("Player 1 Name:\n")
-            player2 = input("Player 2 Name:\n")
-            player3 = input("Player 3 Name:\n")
-        elif No_players == 4:
-            print("Each player gets %i troops" %(Troopspp - 10))
-            player1 = input("Player 1 Name:\n")
-            player2 = input("Player 2 Name:\n")
-            player3 = input("Player 3 Name:\n")
-            player4 = input("Player 4 Name:\n")
-        elif No_players == 5:
-            print("Each player gets %i troops" %(Troopspp - 15))
-            player1 = input("Player 1 Name:\n")
-            player2 = input("Player 2 Name:\n")
-            player3 = input("Player 3 Name:\n")
-            player4 = input("Player 4 Name:\n")
-            player5 = input("Player 5 Name:\n")
-        elif No_players == 6:
-            print("Each player gets %i troops" %(Troopspp - 20))
-            player1 = input("Player 1 Name:\n")
-            player2 = input("Player 2 Name:\n")
-            player3 = input("Player 3 Name:\n")
-            player4 = input("Player 4 Name:\n")
-            player5 = input("Player 5 Name:\n")
-            player6 = input("Player 6 Name:\n")
-            
-    else:
-        No_players = int(input("Invalid number of players, please enter again\n"))
+for plr in range(1,No_players+1):
+    players.append(player(input(f"Player {plr} Name:\n"), colors.pop(), Troopspp-5*(No_players-2)))
+
+        
 
 print("Now each player will roll dice to decide who goes first")
-highroll = 0
-highroller = ['']
-player_list = [player1,player2,player3,player4,player5,player6]
-print(player_list)
-for x in range(1, No_players+1):
-    roll1,roll2 = roll()
-    print(str(player_list[x-1]) + " rolled a " + str(roll1 + roll2) )
-    if (roll1 + roll2) > highroll:
-        highroll = roll1 +roll2
-        highroller = list(player_list[x-1])
-    elif (roll1 + roll2) == highroll:
-        highroller.append(player_list[x-1])
 
-print(highroller)
-play = True
-while play:
-    if len(highroller) == 1:
-        play = False
-        print(str(highroller[0]) + " rolled the highest die and will start")
-    else:
-        print('The following players had a tie and will roll again')
-        for player in range(0,len(highroller)):
-            print(highroller[player])
-        highroll = 0
-        newhighroller = [""]
-        for y in range(0, len(highroller)):
-            roll1,roll2 = roll()
-            print(str(highroller[y]) + " rolled a " + str(roll1 + roll2))
-            if (roll1 + roll2) > highroll:
-                highroll = roll1 +roll2
-                newhighroller[0] = highroller[y]
-            elif (roll1 + roll2) == highroll:
-                highroller.append(player_list[y])
-        highroller = newhighroller
-        print(newhighroller)
-            
+for player in players:
+    print(f"{player.getName():<15} : {player.getColor():>5}")
+
+highroller=None
+highroll=0
+draw=False
+for player in players:
+    roll=rollDice(2)
+    if np.sum(roll)>highroll:
+        highroll=np.sum(roll)
+        highroller=player
+    elif np.sum(roll)==highroll:
+        draw=True
+        highroller=[player,highroller]
+    print(f"{player.getName()} rolled a {np.sum(roll)}")
+
+while draw:
+    highroll=0
+    print(f"A draw occurred between {highroller[0]} and {highroller[1]}.")
+    print("Rerolling")
+    for player in highroller:
+        roll=rollDice(2)
+        if np.sum(roll)>highroll:
+            if highroll!=0:
+                draw=False
+            highroll=np.sum(roll)
+            highroller=player
+        elif np.sum(roll)==highroll:
+            highroller=[player,highroller]
         
-      
-    
-    
+        
 
-
-
-
-
-
-
-
-
-
-
-
-
+print(f"{highroller.getName()} rolled the highest and will start.")
