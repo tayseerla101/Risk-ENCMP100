@@ -3,6 +3,39 @@ import random
 import matplotlib.pyplot as plt
 from risk_func import *
 
+def tutorial():
+    print("-"*109)
+    print(" "*47+"\033[37mINTRODUCTION\033[0m")
+    print("In the classic 'RISK UoALBERTA‘ game of military strategy, you are battling to conquer the University Campus. To win, you must launch daring attacks, defend yourself on all fronts, and sweep across vast subsections with boldness and cunning. But remember, the dangers, as well as the rewards, are high. Just when the campus is within your grasp, your opponent might strike and take it all away!")
+    print(" "*50+"\033[37mSETUP\033[0m")
+    print("1. Select the number of players (2–6). The number of players determines how many infantry units each player starts with.")
+    print("2. Roll dice. Whoever rolls the highest number takes one Infantry piece from his or her pile and places it onto any territory on the board, thus claiming that territory.")
+    print("3. Everyone in turn places one army onto any unoccupied territory. Continue until all 27 territories have been claimed.")
+    print("4. After all 27 territories are claimed, each player in turn places one additional army onto any territory he or she already occupies. Continue in this way until everyone has run out of armies. There is no limit to the number of armies you may place onto a single territory.")
+    print(" "*50+"\033[37mPLAYING\033[0m")
+    print("Each of your turns consists of three steps, in this order:")
+    print("1. Getting and placing new armies;")
+    print("At the beginning of each turn, you'll add new armies to your territoies based on depending on: no. of territories you occupy and no. of subsection you control")
+    print("")
+    print("2. Choose whether to attack;")
+    print("You may attack an adjacent territory connected to one of your own territories on the map. You must have at least 2 infantry in the attacking territory. Announce both territories and roll the dice against the defending player.")
+    print("Attacker: Roll 1–3 dice, with at least 1 more infantry than the number of dice rolled.")
+    print("Defender: Roll 1–2 dice, with at least 2 infantry to roll 2 dice.")
+    print("Resolve the battle: Compare the highest dice. The lower roll loses 1 infantry; ties go to the defender. If both players rolled multiple dice, compare the next-highest pair as well.")
+    print("You may attack multiple territories or stop attacking at any time. If you choose not to attack, proceed to fortification.")
+    print("In a tie, the defender wins. The attacker can lose a maximum of 2 armies per roll.")
+    print("Capturing territories: After defeating the last defending army, occupy the territory immediately with at least as many armies as dice rolled in your last battle. Always leave at least one army behind in the territory you attacked from.")
+    print("Ending your attack: Stop attacking whenever you wish. If you captured at least one territory, draw one RISK card. Then fortify your position if desired and pass the dice.")
+    print("Eliminating an opponent: Take all their RISK cards. If this gives you 6 or more cards, trade in sets immediately until you have 4 or fewer. If you receive fewer than 6, wait until your next turn to trade in. If drawing a card at the end of your turn brings your total to 6, wait until your next turn to trade in.")
+    print("")
+    print("3. Fortifying your position.")
+    print("You may end your turn with a free move, even without attacking. Move any number of armies from one territory to one adjacent territory, leaving at least one army behind. Try to reinforce borders where they’ll be useful for future attacks.")
+    print("LETS START: CONQUER THE UoAlberta!")
+    print(" "*47+"\033[37mWINNING\033[0m")
+    print("The winner is the first player to eliminate every opponent by capturing all 27 territories on the board.")
+    print("")
+    print("LETS START: CONQUER THE UoAlberta!")
+
 #map gen
 def drawMap():
     img = Image.open('map.jpeg')
@@ -59,6 +92,25 @@ def drawMap():
 
 
 drawMap()
+print("-"*109)
+print(" "*47 +"\033[31mRISK UoALBERTA\033[0m")
+print("-"*109)
+print("PLEASE SELCT AN ACTION(1 OR 2):")
+print("1. How to play")
+print("2. Start game")
+while True:
+    try:
+        action = int(input(""))
+        while not(1 <= action <= 2):
+            action = int(input("Invalid selection, please enter again\n"))
+        break
+    except:
+        print("Please enter an integer 1 or 2")
+
+if action == 1:
+    tutorial()
+else:
+    print("LETS START: CONQUER THE UoAlberta!")
 colors=["r","b","k","g","y","w"]
 players=[]
 Troopspp = 40
