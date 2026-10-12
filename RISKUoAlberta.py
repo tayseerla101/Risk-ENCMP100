@@ -119,10 +119,10 @@ def infantry(x,y,color):
     plt.plot(x,y, color , marker = soldier, ms = 10, mew = 0.005, zorder = 3)
     drawMap()
 def horse(x,y,color):
-    plt.plot(x,y,color,marker = horse, ms=10, mew= 0.005)
+    plt.plot(x,y,color,marker = horse, ms=10, mew= 0.005, zorder = 3)
     drawMap()
 def cannon(x,y,color):
-    plt.plot(x, y, color,marker = cannon, ms = 11)
+    plt.plot(x, y, color,marker = cannon, ms = 11, zorder = 3)
     drawMap()
 
 
