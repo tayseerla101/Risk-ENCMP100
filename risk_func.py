@@ -28,7 +28,7 @@ class army():
         else:
             return self.__troops[territory]
 
-class player():
+class Player():
     def __init__(self,name,color,troopcount):
         self.__name=name
         self.__color=color
@@ -49,5 +49,57 @@ def rollDice(count,descending=True):
         return np.sort(rolls,descending=True)
     else:
         return np.sort(rolls)
+    
+def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
+    """
+    values should be a string. If string, the input value cannot equal it.
+        or list/tuple of the structure(lower,Upper)
+    msg is the input message
+    errormsg is the error message
+    if rangebool is True, ,this allows for all real values to be allowed, not just integers. If False, it will only allow integers.
+    inclusive = whether or no the boundary limits shpuld be included
+    """    
+    if type(values)==str:
+        while True:
+            try:
+                valueinp=input(msg)
+                if valueinp==values:
+                    print(errormsg)
+                    continue
+                break
+            except Exception:
+                print(errormsg)
+                continue
+        return valueinp
+    if incluisive:
+        inclusive=1
+    else:
+        inclusive=0
+    while True:
+        try:
+            valueinp=float(input(msg))
+            if not rangebool:
+                if valueinp in range(values[0],values[1]+inclusive):
+                    break
+                print(errormsg)
+                continue
+            else:
+                if inclusive==1:
+                    if values[0]<=valueinp and valueinp<=values[1]:
+                        break
+                    print(errormsg)
+                    continue
+                else:
+                    if values[0]<=valueinp and valueinp<=values[1]:
+                        break
+                    print(errormsg)
+                    continue
+        except Exception:
+            print(errormsg)
+            continue
+            
+    if not rangebool:
+        valueinp=int(valueinp)
+    return valueinp
         
     

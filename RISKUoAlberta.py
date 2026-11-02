@@ -3,6 +3,9 @@ import random
 import matplotlib.pyplot as plt
 from risk_func import *
 
+#%%Game Functions
+
+#Prints tutorial
 def tutorial():
     print("-"*109)
     print(" "*47+"\033[37mINTRODUCTION\033[0m")
@@ -91,116 +94,123 @@ def drawMap():
     plt.show()
 
 # Designing troops and defining functions to append a specific troop on the map
-soldier_des = [
-    (-0.2, 1.0), (0.2, 1.0), (0.25, 0.8), (0.15, 0.7),   
-    (0.5, 0.7), (0.9, 0.9), (0.9, 0.85), (0.5, 0.55),    
-    (0.25, 0.5), (0.3, -0.5), (0.1, -1.0), (-0.05, -1.0), 
-    (0.0, -0.3), (-0.15, -1.0), (-0.3, -1.0),            
-    (-0.3, 0.5), (-0.2, 0.7), (-0.25, 0.8),              
-]
-horse_des = [
-    (0.95, 0.35), (0.88, 0.52), (0.78, 0.62), (0.76, 0.90), (0.68, 0.74),
-    (0.55, 0.68), (0.40, 0.55), (0.25, 0.45), (0.00, 0.40), (-0.35, 0.40),
-    (-0.55, 0.36), (-0.64, 0.25), (-0.80, 0.22), (-0.96, -0.05), (-0.98, -0.40),
-    (-0.88, -0.40), (-0.84, -0.08), (-0.66, 0.06), (-0.64, -0.40), (-0.70, -0.98),
-    (-0.56, -0.98), (-0.48, -0.50), (-0.40, -0.28), (-0.34, -0.50), (-0.36, -0.98),
-    (-0.22, -0.98), (-0.18, -0.50), (-0.12, -0.22), (0.05, -0.20), (0.15, -0.22),
-    (0.20, -0.50), (0.18, -0.98), (0.32, -0.98), (0.36, -0.50), (0.42, -0.25),
-    (0.46, -0.50), (0.50, -0.98), (0.64, -0.98), (0.58, -0.45), (0.55, -0.10),
-    (0.62, 0.10), (0.70, 0.30), (0.80, 0.30), (0.92, 0.24),
-]
-cannon_des = [(-0.45, -0.21), (0.50, 0.10), (0.57, 0.04), (0.69, 0.08),
-          (0.61, 0.35), (0.50, 0.31), (0.47, 0.23), (-0.51, 0.02), (0.38, -0.40), (0.36, -0.28), (0.31, -0.18), (0.22, -0.09), (0.12, -0.04),
-          (0.00, -0.02), (-0.12, -0.04), (-0.22, -0.09), (-0.31, -0.18), (-0.36, -0.28),
-          (-0.38, -0.40), (-0.36, -0.52), (-0.31, -0.62), (-0.22, -0.71), (-0.12, -0.76),
-          (0.00, -0.78), (0.12, -0.76), (0.22, -0.71), (0.31, -0.62), (0.36, -0.52)]
-
 def infantry(x,y,color):
+    soldier_des = [
+        (-0.2, 1.0), (0.2, 1.0), (0.25, 0.8), (0.15, 0.7),   
+        (0.5, 0.7), (0.9, 0.9), (0.9, 0.85), (0.5, 0.55),    
+        (0.25, 0.5), (0.3, -0.5), (0.1, -1.0), (-0.05, -1.0), 
+        (0.0, -0.3), (-0.15, -1.0), (-0.3, -1.0),            
+        (-0.3, 0.5), (-0.2, 0.7), (-0.25, 0.8),              
+    ]
     plt.plot(x,y, color , marker = soldier_des, ms = 10, mew = 0.005, zorder = 3)
     drawMap()
 def horse(x,y,color):
+    horse_des = [
+        (0.95, 0.35), (0.88, 0.52), (0.78, 0.62), (0.76, 0.90), (0.68, 0.74),
+        (0.55, 0.68), (0.40, 0.55), (0.25, 0.45), (0.00, 0.40), (-0.35, 0.40),
+        (-0.55, 0.36), (-0.64, 0.25), (-0.80, 0.22), (-0.96, -0.05), (-0.98, -0.40),
+        (-0.88, -0.40), (-0.84, -0.08), (-0.66, 0.06), (-0.64, -0.40), (-0.70, -0.98),
+        (-0.56, -0.98), (-0.48, -0.50), (-0.40, -0.28), (-0.34, -0.50), (-0.36, -0.98),
+        (-0.22, -0.98), (-0.18, -0.50), (-0.12, -0.22), (0.05, -0.20), (0.15, -0.22),
+        (0.20, -0.50), (0.18, -0.98), (0.32, -0.98), (0.36, -0.50), (0.42, -0.25),
+        (0.46, -0.50), (0.50, -0.98), (0.64, -0.98), (0.58, -0.45), (0.55, -0.10),
+        (0.62, 0.10), (0.70, 0.30), (0.80, 0.30), (0.92, 0.24),
+    ]
     plt.plot(x,y,color,marker = horse_des, ms=10, mew= 0.005, zorder = 3)
     drawMap()
 def cannon(x,y,color):
+    cannon_des = [
+        (-0.45, -0.21), (0.50, 0.10), (0.57, 0.04), (0.69, 0.08),
+        (0.61, 0.35), (0.50, 0.31), (0.47, 0.23), (-0.51, 0.02), (0.38, -0.40), (0.36, -0.28), (0.31, -0.18), (0.22, -0.09), (0.12, -0.04),
+        (0.00, -0.02), (-0.12, -0.04), (-0.22, -0.09), (-0.31, -0.18), (-0.36, -0.28),
+        (-0.38, -0.40), (-0.36, -0.52), (-0.31, -0.62), (-0.22, -0.71), (-0.12, -0.76),
+        (0.00, -0.78), (0.12, -0.76), (0.22, -0.71), (0.31, -0.62), (0.36, -0.52)
+    ]
     plt.plot(x, y, color,marker = cannon_des, ms = 11, zorder = 3)
     drawMap()
 
-
-drawMap()
-print("-"*109)
-print(" "*47 +"\033[31mRISK UoALBERTA\033[0m")
-print("-"*109)
-print("PLEASE SELCT AN ACTION(1 OR 2):")
-print("1. How to play")
-print("2. Start game")
-while True:
-    try:
-        action = int(input(""))
-        while not(1 <= action <= 2):
-            action = int(input("Invalid selection, please enter again\n"))
-        break
-    except:
-        print("Please enter an integer 1 or 2")
-
-if action == 1:
-    tutorial()
-else:
-    print("LETS START: CONQUER THE UoAlberta!")
-colors=["r","b","k","g","y","w"]
-players=[]
-Troopspp = 40
-#player input on number of players
-while True:
-    try:
-        No_players = int(input("How many payers are playing(2-6 allowed)?\n"))
-        while not(2 <= No_players <= 6):
-            No_players = int(input("Invalid number of players, please enter again\n"))
-        break
-    except:
-        print("Please enter an integer between 2 and 6 inclusive.")
-
-#populating player list and asking for player names
-for plr in range(1,No_players+1):
-    players.append(player(input(f"Player {plr} Name:\n"), colors.pop(), Troopspp-5*(No_players-2)))
-
-        
-print(f"Each player gets {Troopspp-5*(No_players-2)} to start.")
-print("Now each player will roll dice to decide who goes first")
-
-#displaying all players with their respective colors
-for player in players:
-    print(f"{player.getName():<15} : {player.getColor():>5}")
-
-#rolling dice to start
-highroller=None
-highroll=0
-draw=False
-for player in players:
-    roll=rollDice(2)
-    if np.sum(roll)>highroll:
-        highroll=np.sum(roll)
-        highroller=player
-    elif np.sum(roll)==highroll:
-        draw=True
-        highroller=[player,highroller]
-    print(f"{player.getName()} rolled a {np.sum(roll)}")
-
-#rolling dice again if a draw happens
-while draw:
+#initial diceroll to see who starts
+def initialdiceroll(players):
+    #rolling dice to start
+    highroller=None
     highroll=0
-    print(f"A draw occurred between {highroller[0].getName()} and {highroller[1].getName()}.")
-    print("Rerolling")
-    for player in highroller:
+    draw=False
+    for player in players:
         roll=rollDice(2)
         if np.sum(roll)>highroll:
-            if highroll!=0:
-                draw=False
+            draw=False
             highroll=np.sum(roll)
             highroller=player
         elif np.sum(roll)==highroll:
+            draw=True
             highroller=[player,highroller]
         print(f"{player.getName()} rolled a {np.sum(roll)}")
-        
-        
-#printing result on who will start
-print(f"{highroller.getName()} rolled the highest and will start.")
+    
+    #rolling dice again if a draw happens
+    while draw:
+        highroll=0
+        print(f"A draw occurred between {highroller[0].getName()} and {highroller[1].getName()}.")
+        print("Rerolling")
+        for player in highroller:
+            roll=rollDice(2)
+            if np.sum(roll)>highroll:
+                if highroll!=0:
+                    draw=False
+                highroll=np.sum(roll)
+                highroller=player
+            elif np.sum(roll)==highroll:
+                highroller=[player,highroller]
+            else:
+                draw=False
+            print(f"{player.getName()} rolled a {np.sum(roll)}")
+            
+            
+    #printing result on who will start
+    print(f"{highroller.getName()} rolled the highest and will start.")
+    return highroller
+#Initial the players 
+def playerInitialise(No_players):
+    colors=["r","b","k","g","y","w"]
+    players=[]
+    Troopspp = 40
+
+    #populating player list and asking for player names
+    for plr in range(1,No_players+1):
+        name=validInput("",f"Player {plr} Name:\n","Invalid, please enter a name.")
+        players.append(Player(name , colors.pop(), Troopspp-5*(No_players-2)))
+    print(f"Each player gets {Troopspp-5*(No_players-2)} to start.")
+    print("Now each player will roll dice to decide who goes first")
+
+    #displaying all players with their respective colors
+    for player in players:
+        print(f"{player.getName():<15} : {player.getColor():>5}")
+    return players
+            
+#%%main
+def main():
+    drawMap()
+    
+    print("-"*109)
+    print(" "*47 +"\033[31mRISK UoALBERTA\033[0m")
+    print("-"*109)
+    print("1. How to play")
+    print("2. Start game")
+
+    action=validInput((1,2),"PLEASE SELCT AN ACTION(1 OR 2):", "Please enter an integer 1 or 2")
+
+    if action == 1:
+        tutorial()
+    else:
+        print("LETS START: CONQUER THE UoAlberta!")
+    
+    #player input on number of players
+    No_players=validInput((2,6),"How many payers are playing(2-6 allowed)?\n","Invalid number of players, please enter again")
+    
+    players=playerInitialise(No_players)
+    startplayer=initialdiceroll(players)
+
+
+
+
+if __name__=="__main__":
+    main()
