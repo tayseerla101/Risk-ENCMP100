@@ -1,9 +1,140 @@
 from PIL import Image
 import random
 import matplotlib.pyplot as plt
-from risk_func import *
+import numpy as np
 
 #%%Game Functions
+
+class territory():
+    def __init__(self,name,owner):
+        self.__name=name
+        self.__owner=owner
+    def changeOwner(self,newowner):
+        self.__owner=newowner
+    def getTroopcount(self):
+        if self.__owner!=None:
+            return self.__owner.army.getTroopcount[self]
+         
+
+class army():
+    def __init__(self,troopcount):
+        self.__troops={"undefined":troopcount}
+        self.__troopcount=troopcount
+    def addTroop(self,territory,count):
+        self.__troops[territory]+=count
+    def delTroop(self,territory,count):
+        self.__troops[territory]-=count
+    def moveTroop(self,initialterritory,finalterritory,count):
+        self.__troops[initialterritory]-=count
+        self.__troops[finalterritory]+=count
+    def getTroopcount(self,territory):
+        if territory=="*":
+            return self.__troopcount
+        else:
+            return self.__troops[territory]
+
+class Player():
+    def __init__(self,name,color,troopcount):
+        self.__name=name
+        self.__color=color
+        self.army=army(troopcount)
+        self.__territory=[]
+    def getName(self):
+        return self.__name
+    def getColor(self):
+        return self.__color
+    def addTerrirory(self,territory):
+        self.__territory.append(territory)
+    def delTerrirory(self,territory):
+        self.__territory.remove(territory)
+        
+def rollDice(count,descending=True):
+    rolls=np.random.randint(1,7,count)
+    if descending:
+        return np.sort(rolls,descending=True)
+    else:
+        return np.sort(rolls)
+    
+def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
+    """
+    values should be a string. If string, the input value cannot equal it.
+        or list/tuple of the structure(lower,Upper)
+    msg is the input message
+    errormsg is the error message
+    if rangebool is True, ,this allows for all real values to be allowed, not just integers. If False, it will only allow integers.
+    inclusive = whether or no the boundary limits should be included
+    """    
+    if type(values)==str:
+        while True:
+            try:
+                valueinp=input(msg)
+                if valueinp==values:
+                    print(errormsg)
+                    continue
+                break
+            except Exception:
+                print(errormsg)
+                continue
+        return valueinp
+    if incluisive:
+        inclusive=1
+    else:
+        inclusive=0
+    while True:
+        try:
+            valueinp=float(input(msg))
+            if not rangebool:
+                if valueinp in range(values[0],values[1]+inclusive):
+                    break
+                print(errormsg)
+                continue
+            else:
+                if inclusive==1:
+                    if values[0]<=valueinp and valueinp<=values[1]:
+                        break
+                    print(errormsg)
+                    continue
+                else:
+                    if values[0]<=valueinp and valueinp<=values[1]:
+                        break
+                    print(errormsg)
+                    continue
+        except Exception:
+            print(errormsg)
+            continue
+            
+    if not rangebool:
+        valueinp=int(valueinp)
+    return valueinp
+
+#%% Territory data       
+TERRITORY_DATA = [("Cross Cancer Institute","Red", 155, 130),
+    ("South Field","Red", 288, 90),
+    ("Lister Centre","Red", 485, 120),
+    ("Jubilee Auditorium", "Red", 435, 310),
+    ("ECHA","Red", 385, 427.5),
+    ("Heating Plannt","Red", 290, 250),
+    ("Corbett Hall","Blue", 110, 560),
+    ("CBS","Blue", 222, 565),
+    ("U Alberta Hospital","Blue", 410, 567),
+    ("Katz","Blue", 566, 550),
+    ("CPPB","Blue", 245, 715),
+    ("Garneau","Blue", 386.5, 715),
+    ("Newton Place","Blue", 520, 712),
+    ("Varsity Commons","Green", 710, 163),
+    ("VVC","Green", 710, 340),
+    ("Education Centre","Green", 710, 561),
+    ("TC/TEL","Green", 672, 720),
+    ("FAB","Green", 748, 715),
+    ("HUB","Green", 900, 625),
+    ("Rutherford","Green", 900, 543),
+    ("Quad/CAB","Green", 915, 450),
+    ("SUB","Green", 855, 338),
+    ("NREF","Green", 855, 200),
+    ("ETLC","Green", 975, 250),
+    ("NINT","Green", 1130, 220),
+    ("CCIS","Green", 1070, 430),
+    ("Forest Reserve","Green", 1200, 542)]
 
 #Prints tutorial
 def tutorial():
@@ -40,7 +171,8 @@ def tutorial():
     print("LETS START: CONQUER THE UoAlberta!")
 
 #map gen
-def drawMap():
+placed_pieces = []        #(piece, x, y, color)
+def drawMap(placed_pieces):
     img = Image.open('map.jpeg')
     plt.margins(x=0,y=0)
     plt.imshow(img)
@@ -90,20 +222,27 @@ def drawMap():
     
     plt.xticks([])
     plt.yticks([])
-    
+    for (piece,x,y,color) in placed_pieces:
+        if piece == "infantry":
+            infantry(x, y, color)
+        elif piece == "horse":
+            horse(x, y, color)
+        elif piece == "cannon":
+            cannon(x, y, color)
     plt.show()
+    return()
 
 # Designing troops and defining functions to append a specific troop on the map
 def infantry(x,y,color):
-    soldier_des = [
+    infantry_des = [
         (-0.2, 1.0), (0.2, 1.0), (0.25, 0.8), (0.15, 0.7),   
         (0.5, 0.7), (0.9, 0.9), (0.9, 0.85), (0.5, 0.55),    
         (0.25, 0.5), (0.3, -0.5), (0.1, -1.0), (-0.05, -1.0), 
         (0.0, -0.3), (-0.15, -1.0), (-0.3, -1.0),            
         (-0.3, 0.5), (-0.2, 0.7), (-0.25, 0.8),              
     ]
-    plt.plot(x,y, color , marker = soldier_des, ms = 10, mew = 0.005, zorder = 3)
-    drawMap()
+    plt.plot(x,y, color , marker = infantry_des, ms = 10, mew = 0.005, zorder = 3)
+    
 def horse(x,y,color):
     horse_des = [
         (0.95, 0.35), (0.88, 0.52), (0.78, 0.62), (0.76, 0.90), (0.68, 0.74),
@@ -117,7 +256,7 @@ def horse(x,y,color):
         (0.62, 0.10), (0.70, 0.30), (0.80, 0.30), (0.92, 0.24),
     ]
     plt.plot(x,y,color,marker = horse_des, ms=10, mew= 0.005, zorder = 3)
-    drawMap()
+    
 def cannon(x,y,color):
     cannon_des = [
         (-0.45, -0.21), (0.50, 0.10), (0.57, 0.04), (0.69, 0.08),
@@ -127,7 +266,6 @@ def cannon(x,y,color):
         (0.00, -0.78), (0.12, -0.76), (0.22, -0.71), (0.31, -0.62), (0.36, -0.52)
     ]
     plt.plot(x, y, color,marker = cannon_des, ms = 11, zorder = 3)
-    drawMap()
 
 #initial diceroll to see who starts
 def initialdiceroll(players):
@@ -185,10 +323,36 @@ def playerInitialise(No_players):
     for player in players:
         print(f"{player.getName():<15} : {player.getColor():>5}")
     return players
-            
+
+def findIndex(territory):
+    ind = 0 
+    for i in range(len(TERRITORY_DATA)):
+        if territory != TERRITORY_DATA[i][0]:
+            ind = ind + 1
+        else:
+            ind = ind
+            break
+
+    return(ind)
+
+def place_troops():
+    emp_terr = []
+    for i in range(len(TERRITORY_DATA)):
+        emp_terr.append(TERRITORY_DATA[i][0])
+    while len(emp_terr) != 0:
+        for player in range(len(players)):
+            print(players[player].getName() + "'s turn")
+            capt_terr = input("Choose which territory you would like to capture?(ALL CAPS)")
+            while not(capt_terr in emp_terr):
+                capt_terr = input("Invalid location or already occupied, try again \n")
+            ind  = findIndex(capt_terr)
+            add = ("infantry" , TERRITORY_DATA[ind][2],TERRITORY_DATA[ind][3],players[player].getColor())
+            placed_pieces.append(add)
+            drawMap(placed_pieces)
+            emp_terr.remove(capt_terr)
 #%%main
 def main():
-    drawMap()
+    drawMap(placed_pieces)
     
     print("-"*109)
     print(" "*47 +"\033[31mRISK UoALBERTA\033[0m")
@@ -208,9 +372,14 @@ def main():
     
     players=playerInitialise(No_players)
     startplayer=initialdiceroll(players)
-
-
+    
+    #Placing one terittory in each spot 
+    place_troops()
+            
+        
 
 
 if __name__=="__main__":
+    print(TERRITORY_DATA[0][0])
     main()
+ 
