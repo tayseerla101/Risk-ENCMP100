@@ -379,7 +379,6 @@ def main():
         
 
 
-if __name__=="__main__":
-    print(TERRITORY_DATA[0][0])
+if __name__=="__main__":aaa
     main()
  
