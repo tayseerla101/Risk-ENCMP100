@@ -379,6 +379,6 @@ def main():
         
 
 
-if __name__=="__main__":aaa
+if __name__=="__main__":
     main()
  
