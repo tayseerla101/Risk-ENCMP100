@@ -13,6 +13,8 @@ class territory():
     def getTroopcount(self):
         if self.__owner!=None:
             return self.__owner.army.getTroopcount[self]
+        else:
+            return 0
     def getPos(self):
         return self.__pos
     def DEBUG(self):

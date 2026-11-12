@@ -1,23 +1,27 @@
 from PIL import Image
-import random
 import matplotlib.pyplot as plt
 import numpy as np
 
 #%%Game Functions
 
 class territory():
-    def __init__(self,name,colorzone,pos,owner=None):
+    def __init__(self,name,colorzone,pos,neighbour,owner=None):
         self.__name=name
         self.__owner=owner
         self.__pos=pos
         self.__colorzone=colorzone
+        self.__neighbour:neighbour
     def getOwner(self):
         return self.__owner
     def changeOwner(self,newowner):
         self.__owner=newowner
+    def getNeighbour(self):
+        return self.__neighbour
     def getTroopcount(self):
         if self.__owner!=None:
             return self.__owner.army.getTroopcount[self]
+        else:
+            return 0
     def getPos(self):
         return self.__pos
     def DEBUG(self):
@@ -78,7 +82,14 @@ def rollDice(count,descending=True):
         return np.sort(rolls,descending=True)
     else:
         return np.sort(rolls)
-    
+
+def playerReorder(players,nextplayer):
+    newplayers=[]
+    for _ in range(len(players)):
+        index=(_+players.index(nextplayer))%len(players)
+        newplayers.append(players[index])   
+    return newplayers
+
 def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
     """
     values should be a string. If string, the input value cannot equal it.
@@ -194,8 +205,18 @@ def tutorial():
     print("LETS START: CONQUER THE UoAlberta!")
 
 #map gen
-placed_pieces = []        #(piece, x, y, color)
-def drawMap(placed_pieces):
+def drawMap():
+    placed_pieces={}
+    for capt_terr in TERRITORY_DATA:
+        placed_pieces[capt_terr]={}
+        if TERRITORY_DATA[capt_terr].getOwner()!=None:
+            placed_pieces[capt_terr]["canon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()//10)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10//5)
+            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
+        else:
+            placed_pieces[capt_terr]["canon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()//10)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10//5)
+            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
     img = Image.open('map.jpeg')
     plt.margins(x=0,y=0)
     plt.imshow(img)
@@ -328,11 +349,7 @@ def initialdiceroll(players):
             
     #printing result on who will start
     print(f"{highroller.getName()} rolled the highest and will start.")
-    newplayers=[]
-    for _ in range(len(players)):
-        index=(_+players.index(highroller))%len(players)
-        newplayers.append(players[index])
-    return newplayers
+    return playerReorder(players, highroller)
 #Initial the players 
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
@@ -353,17 +370,36 @@ def playerInitialise(No_players):
 
 def place_troops(players):
     emp_terr = [_ for _ in TERRITORY_DATA]
+    #Initial place to dill all terittories
     while len(emp_terr) != 0:
         for player in players:
+            if len(emp_terr)==0:
+                players=playerReorder(players, player)
+                break
             print(player.getName() + "'s turn")
             capt_terr = input("Choose number corresponding to territory you would like to capture?")
             while not(capt_terr in emp_terr):
                 capt_terr = input("Invalid location or already occupied, try again \n")
-            add = ("infantry" , TERRITORY_DATA[capt_terr][2][0],TERRITORY_DATA[capt_terr][2][1],player.getColor())
-            placed_pieces.append(add)
+            
+            player.addTerrirory(TERRITORY_DATA[capt_terr])
+            player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
             drawMap(placed_pieces)
             emp_terr.remove(capt_terr)
             
+    #After all are full
+    Done=False
+    while not Done:
+        for player in players:
+            if player.army.getTroopcount("undefined") == 0:
+                Done=True
+                break
+            capt_terr = input("Choose number corresponding to territory you would like to capture?")
+            while TERRITORY_DATA[capt_terr].getOwner() != player:
+                capt_terr = input("CAP YOU DONT OWN THAT. Choose number corresponding to territory you would like to capture?")
+
+            player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
+            
+    
             
 #%%main
 def main():
