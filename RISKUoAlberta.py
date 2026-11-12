@@ -222,11 +222,11 @@ def drawMap():
         placed_pieces[capt_terr]={}
         if TERRITORY_DATA[capt_terr].getOwner()!=None:
             placed_pieces[capt_terr]["canon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()//10)
-            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10//5)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),(TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10)//5)
             placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
         else:
             placed_pieces[capt_terr]["canon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()//10)
-            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10//5)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,(TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10)//5)
             placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
     img = Image.open('map.jpeg')
     plt.margins(x=0,y=0)
@@ -287,7 +287,7 @@ def drawMap():
             if piece == "infantry" and count != 0:
                 infantry(x, y, color, count)
             elif piece == "horse" and count != 0:
-                horse(x, y, color)
+                horse(x, y, color, count)
             elif piece == "cannon" and count != 0:
                 cannon(x, y, color, count)
     plt.show()
