@@ -221,13 +221,13 @@ def drawMap():
     for capt_terr in TERRITORY_DATA:
         placed_pieces[capt_terr]={}
         if TERRITORY_DATA[capt_terr].getOwner()!=None:
-            placed_pieces[capt_terr]["canon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()//10)
-            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),(TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10)//5)
-            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
+            placed_pieces[capt_terr]["cannon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()//10)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),(TERRITORY_DATA[capt_terr].getTroopcount()%10)//5)
+            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()%5)
         else:
-            placed_pieces[capt_terr]["canon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()//10)
-            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,(TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10)//5)
-            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["canon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
+            placed_pieces[capt_terr]["cannon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()//10)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,(TERRITORY_DATA[capt_terr].getTroopcount()%10)//5)
+            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()%5)
     img = Image.open('map.jpeg')
     plt.margins(x=0,y=0)
     plt.imshow(img)
@@ -377,7 +377,7 @@ def initialdiceroll(players):
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
     players=[]
-    Troopspp = 40
+    Troopspp = 100
 
     #populating player list and asking for player names
     for plr in range(1,No_players+1):
@@ -450,7 +450,6 @@ def main():
     
     #Placing one terittory in each spot 
     place_troops(players)
-    print(players.__territory)
     #Continuing to place trrops until all troops are gone
     
         
