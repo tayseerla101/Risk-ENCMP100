@@ -390,9 +390,9 @@ def place_troops(players):
                 players=playerReorder(players, player)
                 break
             print(player.getName() + "'s turn")
-            capt_terr = input("Choose number corresponding to territory you would like to capture?")
+            capt_terr = int(input("Choose number corresponding to territory you would like to capture?"))
             while not(capt_terr in emp_terr):
-                capt_terr = input("Invalid location or already occupied, try again \n")
+                capt_terr = int(input("Invalid location or already occupied, try again \n"))
             
             player.addTerrirory(TERRITORY_DATA[capt_terr])
             player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
