@@ -303,7 +303,7 @@ def infantry(x,y,color,count):
         (-0.3, 0.5), (-0.2, 0.7), (-0.25, 0.8),              
     ]
     plt.plot(x,y, color , marker = infantry_des, ms = 10, mew = 0.005, zorder = 3)
-    plt.plot(x+20 , y, color, marker= ("x" + str(count)),ms = 20, zorder=3)
+    plt.plot(x+20 , y, color, marker= f"$x{count}$",ms = 20, zorder=3)
     
 def horse(x,y,color,count):
     horse_des = [
@@ -318,7 +318,7 @@ def horse(x,y,color,count):
         (0.62, 0.10), (0.70, 0.30), (0.80, 0.30), (0.92, 0.24),
     ]
     plt.plot(x,y,color,marker = horse_des, ms=10, mew= 0.005, zorder = 3)
-    plt.plot(x+20 , y, color, marker= ("x" + str(count)),ms = 20, zorder=3)
+    plt.plot(x+20 , y, color, marker= f"$x{count}$",ms = 20, zorder=3)
 
     
 def cannon(x,y,color,count):
@@ -330,7 +330,8 @@ def cannon(x,y,color,count):
         (0.00, -0.78), (0.12, -0.76), (0.22, -0.71), (0.31, -0.62), (0.36, -0.52)
     ]
     plt.plot(x, y, color,marker = cannon_des, ms = 11, zorder = 3)
-    plt.plot(x+20 , y, color, marker= ("x" + str(count)),ms = 20, zorder=3)
+    plt.plot(x+20 , y, color, marker= f"$x{count}$",ms = 20, zorder=3)
+
 
 
 #initial diceroll to see who starts
