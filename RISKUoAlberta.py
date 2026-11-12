@@ -177,48 +177,48 @@ def drawMap(placed_pieces):
     plt.margins(x=0,y=0)
     plt.imshow(img)
     
-    plt.plot(155,110,"w",marker= r"$\text{CROSS}$", ms=20, mew = 0.1, alpha = 0.3)
-    plt.plot(155,130,"w",marker= r"$\text{CANCER}$", ms=22, mew = 0.1,alpha = 0.3)
-    plt.plot(155,150,"w",marker= r"$\text{INSTITUTE}$", ms=25,mew = 0.1,alpha = 0.3)
-    plt.plot(288,90,"w",marker= r"$\text{SOUTH FIELD}$", ms=29,mew = 0.1,alpha = 0.3)
-    plt.plot(485,110,"w",marker= r"$\text{LISTER}$", ms=18,mew = 0.1,alpha = 0.3)
-    plt.plot(485,130,"w",marker= r"$\text{CENTRE}$", ms=20,mew = 0.1,alpha = 0.3)
-    plt.plot(435,300,"w",marker= r"$\text{JUBILEE}$", ms=20,mew = 0.1,alpha = 0.3)
-    plt.plot(435,320,"w",marker= r"$\text{AUDITORIUM}$", ms=30,mew = 0.1,alpha = 0.3)
-    plt.plot(385,427.5,"w",marker= r"$\text{ECHA}$", ms=20,mew = 0.1,alpha = 0.3)
-    plt.plot(290,240,"w",marker= r"$\text{HEATING}$", ms=25,mew = 0.1,alpha = 0.3)
-    plt.plot(290,260,"w",marker= r"$\text{PLANT}$", ms=20,mew = 0.1,alpha = 0.3)
+    plt.plot(155,110,"w",marker= r"$\text{1. CROSS}$", ms=24, mew = 0.1, alpha = 0.5)
+    plt.plot(155,130,"w",marker= r"$\text{CANCER}$", ms=22, mew = 0.1,alpha = 0.5)
+    plt.plot(155,150,"w",marker= r"$\text{INSTITUTE}$", ms=25,mew = 0.1,alpha = 0.5)
+    plt.plot(288,90,"w",marker= r"$\text{SOUTH FIELD}$", ms=29,mew = 0.1,alpha = 0.5)
+    plt.plot(485,110,"w",marker= r"$\text{LISTER}$", ms=18,mew = 0.1,alpha = 0.5)
+    plt.plot(485,130,"w",marker= r"$\text{CENTRE}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(435,300,"w",marker= r"$\text{JUBILEE}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(435,320,"w",marker= r"$\text{AUDITORIUM}$", ms=30,mew = 0.1,alpha = 0.5)
+    plt.plot(385,427.5,"w",marker= r"$\text{ECHA}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(290,240,"w",marker= r"$\text{HEATING}$", ms=25,mew = 0.1,alpha = 0.5)
+    plt.plot(290,260,"w",marker= r"$\text{PLANT}$", ms=20,mew = 0.1,alpha = 0.5)
     
-    plt.plot(110,550,"w",marker= r"$\text{CORBETT}$", ms=24,mew = 0.2,alpha = 0.3)
-    plt.plot(110,570,"w",marker= r"$\text{HALL}$", ms=15,mew = 0.2,alpha = 0.3)
+    plt.plot(110,550,"w",marker= r"$\text{CORBETT}$", ms=24,mew = 0.2,alpha = 0.5)
+    plt.plot(110,570,"w",marker= r"$\text{HALL}$", ms=15,mew = 0.2,alpha = 0.5)
     plt.plot(222,565,"w",marker= r"$\text{CBS}$", ms=13,mew = 0.2,alpha = 0.3)
-    plt.plot(410,555,"w",marker= r"$\text{U ALBERTA}$", ms=34,mew = 0.2,alpha = 0.3)
-    plt.plot(410,579,"w",marker= r"$\text{HOSPITAL}$", ms=27,mew = 0.2,alpha = 0.3)
-    plt.plot(566,550,"w",marker= r"$\text{KATZ}$", ms=14,mew = 0.2,alpha = 0.3)
-    plt.plot(245,715,"w",marker= r"$\text{CPPB}$", ms=18,mew = 0.2,alpha = 0.3)
-    plt.plot(386.5,715,"w",marker= r"$\text{GARNEAU}$", ms=18,mew = 0.1,alpha = 0.3)
-    plt.plot(520,700,"w",marker= r"$\text{NEWTON}$", ms=25,mew = 0.2,alpha = 0.3)
-    plt.plot(520,725,"w",marker= r"$\text{PLACE}$", ms=20,mew = 0.2,alpha = 0.3)
+    plt.plot(410,555,"w",marker= r"$\text{U ALBERTA}$", ms=34,mew = 0.2,alpha = 0.5)
+    plt.plot(410,579,"w",marker= r"$\text{HOSPITAL}$", ms=27,mew = 0.2,alpha = 0.5)
+    plt.plot(566,550,"w",marker= r"$\text{KATZ}$", ms=14,mew = 0.2,alpha = 0.5)
+    plt.plot(245,715,"w",marker= r"$\text{CPPB}$", ms=18,mew = 0.2,alpha = 0.5)
+    plt.plot(386.5,715,"w",marker= r"$\text{GARNEAU}$", ms=18,mew = 0.1,alpha = 0.5)
+    plt.plot(520,700,"w",marker= r"$\text{NEWTON}$", ms=25,mew = 0.2,alpha = 0.5)
+    plt.plot(520,725,"w",marker= r"$\text{PLACE}$", ms=20,mew = 0.2,alpha = 0.5)
     
-    plt.plot(710,153,"w",marker= r"$\text{VARSITY}$", ms=22,mew = 0.2,alpha = 0.3)
-    plt.plot(710,173,"w",marker= r"$\text{COMMONS}$", ms=25,mew = 0.2,alpha = 0.3)
-    plt.plot(710,340,"w",marker= r"$\text{VVC}$", ms=22,mew = 0.2,alpha = 0.3)
-    plt.plot(710,550,"w",marker= r"$\text{EDUCATION}$", ms=30,mew = 0.2,alpha = 0.3)
-    plt.plot(710,573,"w",marker= r"$\text{CENTRE}$", ms=25,mew = 0.2,alpha = 0.3)
-    plt.plot(672,710,"w",marker= r"$\text{TC/}$", ms=10,mew = 0.2,alpha = 0.3)
-    plt.plot(672,730,"w",marker= r"$\text{TEL}$", ms=10,mew = 0.2,alpha = 0.3)
-    plt.plot(748,715,"w",marker= r"$\text{FAB}$", ms=12,mew = 0.2,alpha = 0.3)
-    plt.plot(900,625,"w",marker= r"$\text{HUB}$", ms=15,mew = 0.2,alpha = 0.3)
-    plt.plot(900,543,"w",marker= r"$\text{RUTHERFORD}$", ms=28,mew = 0.2,alpha = 0.3)
-    plt.plot(915,440,"w",marker= r"$\text{QUAD/}$", ms=18,mew = 0.2,alpha = 0.3)
-    plt.plot(915,459,"w",marker= r"$\text{CAB}$", ms=12,mew = 0.2,alpha = 0.3)
-    plt.plot(855,338,"w",marker= r"$\text{SUB}$", ms=14,mew = 0.2,alpha = 0.3)
-    plt.plot(855,200,"w",marker= r"$\text{NREF}$", ms=17,mew = 0.2,alpha = 0.3)
-    plt.plot(975,250,"w",marker= r"$\text{ETLC}$", ms=19,mew = 0.2,alpha = 0.3)
-    plt.plot(1130,220,"w",marker= r"$\text{NINT}$", ms=19,mew = 0.2,alpha = 0.3)
-    plt.plot(1070,430,"w",marker= r"$\text{CCIS}$", ms=19,mew = 0.2,alpha = 0.3)
-    plt.plot(1200,530,"w",marker= r"$\text{FOREST}$", ms=23,mew = 0.2,alpha = 0.3)
-    plt.plot(1200,555,"w",marker= r"$\text{RESERVE}$", ms=27,mew = 0.2,alpha = 0.3)
+    plt.plot(710,153,"w",marker= r"$\text{VARSITY}$", ms=22,mew = 0.2,alpha = 0.5)
+    plt.plot(710,173,"w",marker= r"$\text{COMMONS}$", ms=25,mew = 0.2,alpha = 0.5)
+    plt.plot(710,340,"w",marker= r"$\text{VVC}$", ms=22,mew = 0.2,alpha = 0.5)
+    plt.plot(710,550,"w",marker= r"$\text{EDUCATION}$", ms=30,mew = 0.2,alpha = 0.5)
+    plt.plot(710,573,"w",marker= r"$\text{CENTRE}$", ms=25,mew = 0.2,alpha = 0.5)
+    plt.plot(672,710,"w",marker= r"$\text{TC/}$", ms=10,mew = 0.2,alpha = 0.5)
+    plt.plot(672,730,"w",marker= r"$\text{TEL}$", ms=10,mew = 0.2,alpha = 0.5)
+    plt.plot(748,715,"w",marker= r"$\text{FAB}$", ms=12,mew = 0.2,alpha = 0.5)
+    plt.plot(900,625,"w",marker= r"$\text{HUB}$", ms=15,mew = 0.2,alpha = 0.5)
+    plt.plot(900,543,"w",marker= r"$\text{RUTHERFORD}$", ms=28,mew = 0.2,alpha = 0.5)
+    plt.plot(915,440,"w",marker= r"$\text{QUAD/}$", ms=18,mew = 0.2,alpha = 0.5)
+    plt.plot(915,459,"w",marker= r"$\text{CAB}$", ms=12,mew = 0.2,alpha = 0.5)
+    plt.plot(855,338,"w",marker= r"$\text{SUB}$", ms=14,mew = 0.2,alpha = 0.5)
+    plt.plot(855,200,"w",marker= r"$\text{NREF}$", ms=17,mew = 0.2,alpha = 0.5)
+    plt.plot(975,250,"w",marker= r"$\text{ETLC}$", ms=19,mew = 0.2,alpha = 0.5)
+    plt.plot(1130,220,"w",marker= r"$\text{NINT}$", ms=19,mew = 0.2,alpha = 0.5)
+    plt.plot(1070,430,"w",marker= r"$\text{CCIS}$", ms=19,mew = 0.2,alpha = 0.5)
+    plt.plot(1200,530,"w",marker= r"$\text{FOREST}$", ms=23,mew = 0.2,alpha = 0.5)
+    plt.plot(1200,555,"w",marker= r"$\text{RESERVE}$", ms=27,mew = 0.2,alpha = 0.5)
     
     plt.xticks([])
     plt.yticks([])
@@ -316,7 +316,7 @@ def playerInitialise(No_players):
     for plr in range(1,No_players+1):
         name=validInput("",f"Player {plr} Name:\n","Invalid, please enter a name.")
         players.append(Player(name , colors.pop(), Troopspp-5*(No_players-2)))
-    print(f"Each player gets {Troopspp-5*(No_players-2)} to start.")
+    print(f"Each player gets {Troopspp-5*(No_players-2)} infantries to start.")
     print("Now each player will roll dice to decide who goes first")
 
     #displaying all players with their respective colors
@@ -335,7 +335,7 @@ def findIndex(territory):
 
     return(ind)
 
-def place_troops():
+def place_troops(players):
     emp_terr = []
     for i in range(len(TERRITORY_DATA)):
         emp_terr.append(TERRITORY_DATA[i][0])
@@ -374,11 +374,13 @@ def main():
     startplayer=initialdiceroll(players)
     
     #Placing one terittory in each spot 
-    place_troops()
-            
+    place_troops(players)
+    print(players.__territory)
+    #Continuing to place trrops until all troops are gone
+    
         
 
 
 if __name__=="__main__":
     main()
- 
+    
