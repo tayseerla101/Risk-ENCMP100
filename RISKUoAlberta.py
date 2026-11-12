@@ -10,7 +10,7 @@ class territory():
         self.__owner=owner
         self.__pos=pos
         self.__colorzone=colorzone
-        self.__neighbour:neighbour
+        self.__neighbour=neighbour
     def getOwner(self):
         return self.__owner
     def changeOwner(self,newowner):
@@ -143,33 +143,34 @@ def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
     return valueinp
 
 #%% Territory data       
-TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130)),
-                  2:territory('South Field', 'Red', (288, 90)),
-                  3:territory('Lister Centre', 'Red', (485, 120)),
-                  4:territory('Jubilee Auditorium', 'Red', (435, 310)),
-                  5:territory('ECHA', 'Red', (385, 427.5)),
-                  6:territory('Heating Plannt', 'Red', (290, 250)),
-                  7:territory('Corbett Hall', 'Blue', (110, 560)),
-                  8:territory('CBS', 'Blue', (222, 565)),
-                  9:territory('U Alberta Hospital', 'Blue', (410, 567)),
-                  10:territory('Katz', 'Blue', (566, 550)),
-                  11:territory('CPPB', 'Blue', (245, 715)),
-                  12:territory('Garneau', 'Blue', (386.5, 715)),
-                  13:territory('Newton Place', 'Blue', (520, 712)),
-                  14:territory('Varsity Commons', 'Green', (710, 163)),
-                  15:territory('VVC', 'Green', (710, 340)),
-                  16:territory('Education Centre', 'Green', (710, 561)),
-                  17:territory('TC/TEL', 'Green', (672, 720)),
-                  18:territory('FAB', 'Green', (748, 715)),
-                  19:territory('HUB', 'Green', (900, 625)),
-                  20:territory('Rutherford', 'Green', (900, 543)),
-                  21:territory('Quad/CAB', 'Green', (915, 450)),
-                  22:territory('SUB', 'Green', (855, 338)),
-                  23:territory('NREF', 'Green', (855, 200)),
-                  24:territory('ETLC', 'Green', (975, 250)),
-                  25:territory('NINT', 'Green', (1130, 220)),
-                  26:territory('CCIS', 'Green', (1070, 430)),
-                  27:territory('Forest Reserve', 'Green', (1200, 542))}
+TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130),(2,6)),
+                  2:territory('South Field', 'Red', (288, 90),(1,6,3)),
+                  3:territory('Lister Centre', 'Red', (485, 120),(2,6,4,14)),
+                  4:territory('Jubilee Auditorium', 'Red', (435, 310),(3,5,6,15)),
+                  5:territory('ECHA', 'Red', (385, 427.5),(6,4,9)),
+                  6:territory('Heating Plannt', 'Red', (290, 250),(1,2,3,4,5)),
+                  7:territory('Corbett Hall', 'Blue', (110, 560),(8,11)),
+                  8:territory('CBS', 'Blue', (222, 565),(7,9,11)),
+                  9:territory('U Alberta Hospital', 'Blue', (410, 567),(5,8,10,12,13)),
+                  10:territory('Katz', 'Blue', (566, 550),(9,13,16)),
+                  11:territory('CPPB', 'Blue', (245, 715),(7,8,12)),
+                  12:territory('Garneau', 'Blue', (386.5, 715),(11,9,13)),
+                  13:territory('Newton Place', 'Blue', (520, 712),(9,10,12,17)),
+                  14:territory('Varsity Commons', 'Green', (710, 163),(3,15,23)),
+                  15:territory('VVC', 'Green', (710, 340), (4,14,22,23,16)),
+                  16:territory('Education Centre', 'Green', (710, 561),(10,15,22,20,19,18,17)),
+                  17:territory('TC/TEL', 'Green', (672, 720),(13,16,18)),
+                  18:territory('FAB', 'Green', (748, 715),(16,17,19)),
+                  19:territory('HUB', 'Green', (900, 625),(16,18,20,26)),
+                  20:territory('Rutherford', 'Green', (900, 543),(16,19,21,22,26)),
+                  21:territory('Quad/CAB', 'Green', (915, 450),(20,22,24,26)),
+                  22:territory('SUB', 'Green', (855, 338),(15,16,20,21,24,23)),
+                  23:territory('NREF', 'Green', (855, 200),(14,15,22,24)),
+                  24:territory('ETLC', 'Green', (975, 250),(23,22,21,26,25)),
+                  25:territory('NINT', 'Green', (1130, 220),(24,26,27)),
+                  26:territory('CCIS', 'Green', (1070, 430),(19,20,21,24,25,27)),
+                  27:territory('Forest Reserve', 'Green', (1200, 542),(19,26,25))}
+
 #Prints tutorial
 def tutorial():
     print("-"*109)
@@ -224,44 +225,45 @@ def drawMap():
     plt.plot(155,110,"w",marker= r"$\text{1. CROSS}$", ms=24, mew = 0.1, alpha = 0.5)
     plt.plot(155,130,"w",marker= r"$\text{CANCER}$", ms=22, mew = 0.1,alpha = 0.5)
     plt.plot(155,150,"w",marker= r"$\text{INSTITUTE}$", ms=25,mew = 0.1,alpha = 0.5)
-    plt.plot(288,90,"w",marker= r"$\text{SOUTH FIELD}$", ms=29,mew = 0.1,alpha = 0.5)
-    plt.plot(485,110,"w",marker= r"$\text{LISTER}$", ms=18,mew = 0.1,alpha = 0.5)
+    plt.plot(288,90,"w",marker= r"$\text{2. SOUTH}$", ms=19,mew = 0.1,alpha = 0.5)
+    plt.plot(288,110,"w",marker= r"$\text{FIELD}$", ms=15,mew = 0.1,alpha = 0.5)
+    plt.plot(485,110,"w",marker= r"$\text{3. LISTER}$", ms=18,mew = 0.1,alpha = 0.5)
     plt.plot(485,130,"w",marker= r"$\text{CENTRE}$", ms=20,mew = 0.1,alpha = 0.5)
-    plt.plot(435,300,"w",marker= r"$\text{JUBILEE}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(435,300,"w",marker= r"$\text{4. JUBILEE}$", ms=20,mew = 0.1,alpha = 0.5)
     plt.plot(435,320,"w",marker= r"$\text{AUDITORIUM}$", ms=30,mew = 0.1,alpha = 0.5)
-    plt.plot(385,427.5,"w",marker= r"$\text{ECHA}$", ms=20,mew = 0.1,alpha = 0.5)
-    plt.plot(290,240,"w",marker= r"$\text{HEATING}$", ms=25,mew = 0.1,alpha = 0.5)
+    plt.plot(385,427.5,"w",marker= r"$\text{5. ECHA}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(290,240,"w",marker= r"$\text{6. HEATING}$", ms=25,mew = 0.1,alpha = 0.5)
     plt.plot(290,260,"w",marker= r"$\text{PLANT}$", ms=20,mew = 0.1,alpha = 0.5)
     
-    plt.plot(110,550,"w",marker= r"$\text{CORBETT}$", ms=24,mew = 0.2,alpha = 0.5)
+    plt.plot(110,550,"w",marker= r"$\text{7. CORBETT}$", ms=24,mew = 0.2,alpha = 0.5)
     plt.plot(110,570,"w",marker= r"$\text{HALL}$", ms=15,mew = 0.2,alpha = 0.5)
-    plt.plot(222,565,"w",marker= r"$\text{CBS}$", ms=13,mew = 0.2,alpha = 0.3)
-    plt.plot(410,555,"w",marker= r"$\text{U ALBERTA}$", ms=34,mew = 0.2,alpha = 0.5)
+    plt.plot(222,565,"w",marker= r"$\text{8. CBS}$", ms=13,mew = 0.2,alpha = 0.5)
+    plt.plot(410,555,"w",marker= r"$\text{9. U ALBERTA}$", ms=34,mew = 0.2,alpha = 0.5)
     plt.plot(410,579,"w",marker= r"$\text{HOSPITAL}$", ms=27,mew = 0.2,alpha = 0.5)
-    plt.plot(566,550,"w",marker= r"$\text{KATZ}$", ms=14,mew = 0.2,alpha = 0.5)
-    plt.plot(245,715,"w",marker= r"$\text{CPPB}$", ms=18,mew = 0.2,alpha = 0.5)
-    plt.plot(386.5,715,"w",marker= r"$\text{GARNEAU}$", ms=18,mew = 0.1,alpha = 0.5)
-    plt.plot(520,700,"w",marker= r"$\text{NEWTON}$", ms=25,mew = 0.2,alpha = 0.5)
+    plt.plot(566,550,"w",marker= r"$\text{10. KATZ}$", ms=14,mew = 0.2,alpha = 0.5)
+    plt.plot(245,715,"w",marker= r"$\text{11. CPPB}$", ms=18,mew = 0.2,alpha = 0.5)
+    plt.plot(386.5,715,"w",marker= r"$\text{12. GARNEAU}$", ms=18,mew = 0.1,alpha = 0.5)
+    plt.plot(520,700,"w",marker= r"$\text{13. NEWTON}$", ms=25,mew = 0.2,alpha = 0.5)
     plt.plot(520,725,"w",marker= r"$\text{PLACE}$", ms=20,mew = 0.2,alpha = 0.5)
     
-    plt.plot(710,153,"w",marker= r"$\text{VARSITY}$", ms=22,mew = 0.2,alpha = 0.5)
+    plt.plot(710,153,"w",marker= r"$\text{14. VARSITY}$", ms=22,mew = 0.2,alpha = 0.5)
     plt.plot(710,173,"w",marker= r"$\text{COMMONS}$", ms=25,mew = 0.2,alpha = 0.5)
-    plt.plot(710,340,"w",marker= r"$\text{VVC}$", ms=22,mew = 0.2,alpha = 0.5)
-    plt.plot(710,550,"w",marker= r"$\text{EDUCATION}$", ms=30,mew = 0.2,alpha = 0.5)
+    plt.plot(710,340,"w",marker= r"$\text{15. VVC}$", ms=22,mew = 0.2,alpha = 0.5)
+    plt.plot(710,550,"w",marker= r"$\text{16. EDUCATION}$", ms=30,mew = 0.2,alpha = 0.5)
     plt.plot(710,573,"w",marker= r"$\text{CENTRE}$", ms=25,mew = 0.2,alpha = 0.5)
-    plt.plot(672,710,"w",marker= r"$\text{TC/}$", ms=10,mew = 0.2,alpha = 0.5)
+    plt.plot(672,710,"w",marker= r"$\text{17. TC/}$", ms=10,mew = 0.2,alpha = 0.5)
     plt.plot(672,730,"w",marker= r"$\text{TEL}$", ms=10,mew = 0.2,alpha = 0.5)
-    plt.plot(748,715,"w",marker= r"$\text{FAB}$", ms=12,mew = 0.2,alpha = 0.5)
-    plt.plot(900,625,"w",marker= r"$\text{HUB}$", ms=15,mew = 0.2,alpha = 0.5)
-    plt.plot(900,543,"w",marker= r"$\text{RUTHERFORD}$", ms=28,mew = 0.2,alpha = 0.5)
-    plt.plot(915,440,"w",marker= r"$\text{QUAD/}$", ms=18,mew = 0.2,alpha = 0.5)
+    plt.plot(748,715,"w",marker= r"$\text{18. FAB}$", ms=12,mew = 0.2,alpha = 0.5)
+    plt.plot(900,625,"w",marker= r"$\text{19. HUB}$", ms=15,mew = 0.2,alpha = 0.5)
+    plt.plot(900,543,"w",marker= r"$\text{20. RUTHERFORD}$", ms=28,mew = 0.2,alpha = 0.5)
+    plt.plot(915,440,"w",marker= r"$\text{21. QUAD/}$", ms=18,mew = 0.2,alpha = 0.5)
     plt.plot(915,459,"w",marker= r"$\text{CAB}$", ms=12,mew = 0.2,alpha = 0.5)
-    plt.plot(855,338,"w",marker= r"$\text{SUB}$", ms=14,mew = 0.2,alpha = 0.5)
-    plt.plot(855,200,"w",marker= r"$\text{NREF}$", ms=17,mew = 0.2,alpha = 0.5)
-    plt.plot(975,250,"w",marker= r"$\text{ETLC}$", ms=19,mew = 0.2,alpha = 0.5)
-    plt.plot(1130,220,"w",marker= r"$\text{NINT}$", ms=19,mew = 0.2,alpha = 0.5)
-    plt.plot(1070,430,"w",marker= r"$\text{CCIS}$", ms=19,mew = 0.2,alpha = 0.5)
-    plt.plot(1200,530,"w",marker= r"$\text{FOREST}$", ms=23,mew = 0.2,alpha = 0.5)
+    plt.plot(855,338,"w",marker= r"$\text{22. SUB}$", ms=14,mew = 0.2,alpha = 0.5)
+    plt.plot(855,200,"w",marker= r"$\text{23. NREF}$", ms=17,mew = 0.2,alpha = 0.5)
+    plt.plot(975,250,"w",marker= r"$\text{24. ETLC}$", ms=19,mew = 0.2,alpha = 0.5)
+    plt.plot(1130,220,"w",marker= r"$\text{25. NINT}$", ms=19,mew = 0.2,alpha = 0.5)
+    plt.plot(1070,430,"w",marker= r"$\text{26. CCIS}$", ms=19,mew = 0.2,alpha = 0.5)
+    plt.plot(1200,530,"w",marker= r"$\text{27. FOREST}$", ms=23,mew = 0.2,alpha = 0.5)
     plt.plot(1200,555,"w",marker= r"$\text{RESERVE}$", ms=27,mew = 0.2,alpha = 0.5)
     
     plt.xticks([])
