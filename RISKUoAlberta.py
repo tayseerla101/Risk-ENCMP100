@@ -416,9 +416,10 @@ def place_troops(players):
             if player.army.getTroopcount("undefined") == 0:
                 Done=True
                 break
-            capt_terr = input("Choose number corresponding to territory you would like to capture?")
+            print(player.getName() + "'s turn")
+            capt_terr = int(input("Choose number corresponding to territory you would like to capture?"))
             while TERRITORY_DATA[capt_terr].getOwner() != player:
-                capt_terr = input("CAP YOU DONT OWN THAT. Choose number corresponding to territory you would like to capture?")
+                capt_terr = int(input("CAP YOU DONT OWN THAT. Choose number corresponding to territory you would like to capture?"))
 
             player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
             
