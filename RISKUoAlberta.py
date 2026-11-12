@@ -222,7 +222,7 @@ def drawMap():
     plt.margins(x=0,y=0)
     plt.imshow(img)
     
-        plt.plot(155,110,"w",marker= r"$\text{1. CROSS}$", ms=24, mew = 0.1, alpha = 0.5)
+    plt.plot(155,110,"w",marker= r"$\text{1. CROSS}$", ms=24, mew = 0.1, alpha = 0.5)
     plt.plot(155,130,"w",marker= r"$\text{CANCER}$", ms=22, mew = 0.1,alpha = 0.5)
     plt.plot(155,150,"w",marker= r"$\text{INSTITUTE}$", ms=25,mew = 0.1,alpha = 0.5)
     plt.plot(288,90,"w",marker= r"$\text{2. SOUTH}$", ms=19,mew = 0.1,alpha = 0.5)
