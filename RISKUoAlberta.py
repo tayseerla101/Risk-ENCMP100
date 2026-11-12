@@ -206,8 +206,9 @@ def tutorial():
     print("LETS START: CONQUER THE UoAlberta!")
 
 #map gen
+
 def drawMap():
-    placed_pieces={}
+    placed_pieces={} 
     for capt_terr in TERRITORY_DATA:
         placed_pieces[capt_terr]={}
         if TERRITORY_DATA[capt_terr].getOwner()!=None:
@@ -268,18 +269,23 @@ def drawMap():
     
     plt.xticks([])
     plt.yticks([])
-    for (piece,x,y,color) in placed_pieces:
-        if piece == "infantry":
-            infantry(x, y, color)
-        elif piece == "horse":
-            horse(x, y, color)
-        elif piece == "cannon":
-            cannon(x, y, color)
+    for i in placed_pieces:
+        for piece in placed_pieces[i]:
+            x = placed_pieces[i][piece][0]
+            y = placed_pieces[i][piece][1]
+            color = placed_pieces[i][piece][2]
+            count = placed_pieces[i][piece][3]
+            if piece == "infantry" and count != 0:
+                infantry(x, y, color, count)
+            elif piece == "horse" and count != 0:
+                horse(x, y, color)
+            elif piece == "cannon" and count != 0:
+                cannon(x, y, color, count)
     plt.show()
     return()
 
 # Designing troops and defining functions to append a specific troop on the map
-def infantry(x,y,color):
+def infantry(x,y,color,count):
     infantry_des = [
         (-0.2, 1.0), (0.2, 1.0), (0.25, 0.8), (0.15, 0.7),   
         (0.5, 0.7), (0.9, 0.9), (0.9, 0.85), (0.5, 0.55),    
@@ -288,8 +294,9 @@ def infantry(x,y,color):
         (-0.3, 0.5), (-0.2, 0.7), (-0.25, 0.8),              
     ]
     plt.plot(x,y, color , marker = infantry_des, ms = 10, mew = 0.005, zorder = 3)
+    plt.plot(x+20 , y, color, marker= ("x" + str(count)),ms = 20, zorder=3)
     
-def horse(x,y,color):
+def horse(x,y,color,count):
     horse_des = [
         (0.95, 0.35), (0.88, 0.52), (0.78, 0.62), (0.76, 0.90), (0.68, 0.74),
         (0.55, 0.68), (0.40, 0.55), (0.25, 0.45), (0.00, 0.40), (-0.35, 0.40),
@@ -302,8 +309,10 @@ def horse(x,y,color):
         (0.62, 0.10), (0.70, 0.30), (0.80, 0.30), (0.92, 0.24),
     ]
     plt.plot(x,y,color,marker = horse_des, ms=10, mew= 0.005, zorder = 3)
+    plt.plot(x+20 , y, color, marker= ("x" + str(count)),ms = 20, zorder=3)
+
     
-def cannon(x,y,color):
+def cannon(x,y,color,count):
     cannon_des = [
         (-0.45, -0.21), (0.50, 0.10), (0.57, 0.04), (0.69, 0.08),
         (0.61, 0.35), (0.50, 0.31), (0.47, 0.23), (-0.51, 0.02), (0.38, -0.40), (0.36, -0.28), (0.31, -0.18), (0.22, -0.09), (0.12, -0.04),
@@ -312,6 +321,8 @@ def cannon(x,y,color):
         (0.00, -0.78), (0.12, -0.76), (0.22, -0.71), (0.31, -0.62), (0.36, -0.52)
     ]
     plt.plot(x, y, color,marker = cannon_des, ms = 11, zorder = 3)
+    plt.plot(x+20 , y, color, marker= ("x" + str(count)),ms = 20, zorder=3)
+
 
 #initial diceroll to see who starts
 def initialdiceroll(players):
@@ -385,7 +396,7 @@ def place_troops(players):
             
             player.addTerrirory(TERRITORY_DATA[capt_terr])
             player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
-            drawMap(placed_pieces)
+            drawMap()
             emp_terr.remove(capt_terr)
             
     #After all are full
@@ -405,7 +416,7 @@ def place_troops(players):
             
 #%%main
 def main():
-    drawMap(placed_pieces)
+    drawMap()
     
     print("-"*109)
     print(" "*47 +"\033[31mRISK UoALBERTA\033[0m")
