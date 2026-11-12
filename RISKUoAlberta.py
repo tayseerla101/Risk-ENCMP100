@@ -108,33 +108,7 @@ def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
     return valueinp
 
 #%% Territory data       
-TERRITORY_DATA = [("Cross Cancer Institute","Red", 155, 130),
-    ("South Field","Red", 288, 90),
-    ("Lister Centre","Red", 485, 120),
-    ("Jubilee Auditorium", "Red", 435, 310),
-    ("ECHA","Red", 385, 427.5),
-    ("Heating Plannt","Red", 290, 250),
-    ("Corbett Hall","Blue", 110, 560),
-    ("CBS","Blue", 222, 565),
-    ("U Alberta Hospital","Blue", 410, 567),
-    ("Katz","Blue", 566, 550),
-    ("CPPB","Blue", 245, 715),
-    ("Garneau","Blue", 386.5, 715),
-    ("Newton Place","Blue", 520, 712),
-    ("Varsity Commons","Green", 710, 163),
-    ("VVC","Green", 710, 340),
-    ("Education Centre","Green", 710, 561),
-    ("TC/TEL","Green", 672, 720),
-    ("FAB","Green", 748, 715),
-    ("HUB","Green", 900, 625),
-    ("Rutherford","Green", 900, 543),
-    ("Quad/CAB","Green", 915, 450),
-    ("SUB","Green", 855, 338),
-    ("NREF","Green", 855, 200),
-    ("ETLC","Green", 975, 250),
-    ("NINT","Green", 1130, 220),
-    ("CCIS","Green", 1070, 430),
-    ("Forest Reserve","Green", 1200, 542)]
+TERRITORY_DATA = {0:('Cross Cancer Institute', 'Red', (155, 130)),1:('South Field', 'Red', (288, 90)),2:('Lister Centre', 'Red', (485, 120)),3:('Jubilee Auditorium', 'Red', (435, 310)),4:('ECHA', 'Red', (385, 427.5)),5:('Heating Plannt', 'Red', (290, 250)),6:('Corbett Hall', 'Blue', (110, 560)),7:('CBS', 'Blue', (222, 565)),8:('U Alberta Hospital', 'Blue', (410, 567)),9:('Katz', 'Blue', (566, 550)),10:('CPPB', 'Blue', (245, 715)),11:('Garneau', 'Blue', (386.5, 715)),12:('Newton Place', 'Blue', (520, 712)),13:('Varsity Commons', 'Green', (710, 163)),14:('VVC', 'Green', (710, 340)),15:('Education Centre', 'Green', (710, 561)),16:('TC/TEL', 'Green', (672, 720)),17:('FAB', 'Green', (748, 715)),18:('HUB', 'Green', (900, 625)),19:('Rutherford', 'Green', (900, 543)),20:('Quad/CAB', 'Green', (915, 450)),21:('SUB', 'Green', (855, 338)),22:('NREF', 'Green', (855, 200)),23:('ETLC', 'Green', (975, 250)),24:('NINT', 'Green', (1130, 220)),25:('CCIS', 'Green', (1070, 430)),26:('Forest Reserve', 'Green', (1200, 542))}
 
 #Prints tutorial
 def tutorial():

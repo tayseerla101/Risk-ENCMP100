@@ -1,9 +1,13 @@
 import numpy as np
 
 class territory():
-    def __init__(self,name,owner):
+    def __init__(self,name,colorzone,pos,owner=None):
         self.__name=name
         self.__owner=owner
+        self.__pos=pos
+        self.__colorzone=colorzone
+    def getOwner(self):
+        return self.__owner
     def changeOwner(self,newowner):
         self.__owner=newowner
     def getTroopcount(self):
@@ -40,8 +44,10 @@ class Player():
         return self.__color
     def addTerrirory(self,territory):
         self.__territory.append(territory)
+        territory.changeOwner(self)
     def delTerrirory(self,territory):
         self.__territory.remove(territory)
+        territory.changeOwner(None)
         
 def rollDice(count,descending=True):
     rolls=np.random.randint(1,7,count)
