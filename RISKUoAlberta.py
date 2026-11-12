@@ -40,8 +40,12 @@ class army():
     def delTroop(self,territory,count):
         self.__troops[territory]-=count
     def moveTroop(self,initialterritory,finalterritory,count):
-        self.__troops[initialterritory]-=count
-        self.__troops[finalterritory]+=count
+        try:
+            self.__troops[initialterritory]-=count
+            self.__troops[finalterritory]+=count
+        except KeyError():
+            self.__troops[initialterritory]-=count
+            self.__troops[finalterritory]=count
     def getTroopcount(self,territory):
         if territory=="*":
             return self.__troopcount
