@@ -6,15 +6,26 @@ import numpy as np
 #%%Game Functions
 
 class territory():
-    def __init__(self,name,owner):
+    def __init__(self,name,colorzone,pos,owner=None):
         self.__name=name
         self.__owner=owner
+        self.__pos=pos
+        self.__colorzone=colorzone
+    def getOwner(self):
+        return self.__owner
     def changeOwner(self,newowner):
         self.__owner=newowner
     def getTroopcount(self):
         if self.__owner!=None:
             return self.__owner.army.getTroopcount[self]
-         
+    def getPos(self):
+        return self.__pos
+    def DEBUG(self):
+        return (self.__name,
+        self.__owner,
+        self.__pos,
+        self.__colorzone)
+        
 
 class army():
     def __init__(self,troopcount):
@@ -32,6 +43,12 @@ class army():
             return self.__troopcount
         else:
             return self.__troops[territory]
+    def DEBUG(self):
+        return (
+            self.__troops,
+            self.__troopcount
+        )
+        
 
 class Player():
     def __init__(self,name,color,troopcount):
@@ -45,8 +62,15 @@ class Player():
         return self.__color
     def addTerrirory(self,territory):
         self.__territory.append(territory)
+        territory.changeOwner(self)
     def delTerrirory(self,territory):
         self.__territory.remove(territory)
+        territory.changeOwner(None)
+    def DEBUG(self):
+        return(self.__name,
+        self.__color,
+        self.army,
+        self.__territory)
         
 def rollDice(count,descending=True):
     rolls=np.random.randint(1,7,count)
@@ -108,33 +132,33 @@ def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
     return valueinp
 
 #%% Territory data       
-TERRITORY_DATA = {1:('Cross Cancer Institute', 'Red', (155, 130)),
-                  2:('South Field', 'Red', (288, 90)),
-                  3:('Lister Centre', 'Red', (485, 120)),
-                  4:('Jubilee Auditorium', 'Red', (435, 310)),
-                  5:('ECHA', 'Red', (385, 427.5)),
-                  6:('Heating Plannt', 'Red', (290, 250)),
-                  7:('Corbett Hall', 'Blue', (110, 560)),
-                  8:('CBS', 'Blue', (222, 565)),
-                  9:('U Alberta Hospital', 'Blue', (410, 567)),
-                  10:('Katz', 'Blue', (566, 550)),
-                  11:('CPPB', 'Blue', (245, 715)),
-                  12:('Garneau', 'Blue', (386.5, 715)),
-                  13:('Newton Place', 'Blue', (520, 712)),
-                  14:('Varsity Commons', 'Green', (710, 163)),
-                  15:('VVC', 'Green', (710, 340)),
-                  16:('Education Centre', 'Green', (710, 561)),
-                  17:('TC/TEL', 'Green', (672, 720)),
-                  18:('FAB', 'Green', (748, 715)),
-                  19:('HUB', 'Green', (900, 625)),
-                  20:('Rutherford', 'Green', (900, 543)),
-                  21:('Quad/CAB', 'Green', (915, 450)),
-                  22:('SUB', 'Green', (855, 338)),
-                  23:('NREF', 'Green', (855, 200)),
-                  24:('ETLC', 'Green', (975, 250)),
-                  25:('NINT', 'Green', (1130, 220)),
-                  26:('CCIS', 'Green', (1070, 430)),
-                  27:('Forest Reserve', 'Green', (1200, 542))}
+TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130)),
+                  2:territory('South Field', 'Red', (288, 90)),
+                  3:territory('Lister Centre', 'Red', (485, 120)),
+                  4:territory('Jubilee Auditorium', 'Red', (435, 310)),
+                  5:territory('ECHA', 'Red', (385, 427.5)),
+                  6:territory('Heating Plannt', 'Red', (290, 250)),
+                  7:territory('Corbett Hall', 'Blue', (110, 560)),
+                  8:territory('CBS', 'Blue', (222, 565)),
+                  9:territory('U Alberta Hospital', 'Blue', (410, 567)),
+                  10:territory('Katz', 'Blue', (566, 550)),
+                  11:territory('CPPB', 'Blue', (245, 715)),
+                  12:territory('Garneau', 'Blue', (386.5, 715)),
+                  13:territory('Newton Place', 'Blue', (520, 712)),
+                  14:territory('Varsity Commons', 'Green', (710, 163)),
+                  15:territory('VVC', 'Green', (710, 340)),
+                  16:territory('Education Centre', 'Green', (710, 561)),
+                  17:territory('TC/TEL', 'Green', (672, 720)),
+                  18:territory('FAB', 'Green', (748, 715)),
+                  19:territory('HUB', 'Green', (900, 625)),
+                  20:territory('Rutherford', 'Green', (900, 543)),
+                  21:territory('Quad/CAB', 'Green', (915, 450)),
+                  22:territory('SUB', 'Green', (855, 338)),
+                  23:territory('NREF', 'Green', (855, 200)),
+                  24:territory('ETLC', 'Green', (975, 250)),
+                  25:territory('NINT', 'Green', (1130, 220)),
+                  26:territory('CCIS', 'Green', (1070, 430)),
+                  27:territory('Forest Reserve', 'Green', (1200, 542))}
 #Prints tutorial
 def tutorial():
     print("-"*109)
@@ -304,7 +328,11 @@ def initialdiceroll(players):
             
     #printing result on who will start
     print(f"{highroller.getName()} rolled the highest and will start.")
-    return highroller
+    newplayers=[]
+    for _ in range(len(players)):
+        index=(_+players.index(highroller))%len(players)
+        newplayers.append(players[index])
+    return newplayers
 #Initial the players 
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
@@ -323,32 +351,20 @@ def playerInitialise(No_players):
         print(f"{player.getName():<15} : {player.getColor():>5}")
     return players
 
-def findIndex(territory):
-    ind = 0 
-    for i in range(len(TERRITORY_DATA)):
-        if territory != TERRITORY_DATA[i][0]:
-            ind = ind + 1
-        else:
-            ind = ind
-            break
-
-    return(ind)
-
 def place_troops(players):
-    emp_terr = []
-    for i in range(len(TERRITORY_DATA)):
-        emp_terr.append(TERRITORY_DATA[i][0])
+    emp_terr = [_ for _ in TERRITORY_DATA]
     while len(emp_terr) != 0:
-        for player in range(len(players)):
-            print(players[player].getName() + "'s turn")
-            capt_terr = input("Choose which territory you would like to capture?(ALL CAPS)")
+        for player in players:
+            print(player.getName() + "'s turn")
+            capt_terr = input("Choose number corresponding to territory you would like to capture?")
             while not(capt_terr in emp_terr):
                 capt_terr = input("Invalid location or already occupied, try again \n")
-            ind  = findIndex(capt_terr)
-            add = ("infantry" , TERRITORY_DATA[ind][2],TERRITORY_DATA[ind][3],players[player].getColor())
+            add = ("infantry" , TERRITORY_DATA[capt_terr][2][0],TERRITORY_DATA[capt_terr][2][1],player.getColor())
             placed_pieces.append(add)
             drawMap(placed_pieces)
             emp_terr.remove(capt_terr)
+            
+            
 #%%main
 def main():
     drawMap(placed_pieces)
@@ -370,7 +386,7 @@ def main():
     No_players=validInput((2,6),"How many payers are playing(2-6 allowed)?\n","Invalid number of players, please enter again")
     
     players=playerInitialise(No_players)
-    startplayer=initialdiceroll(players)
+    players=initialdiceroll(players)
     
     #Placing one terittory in each spot 
     place_troops(players)
