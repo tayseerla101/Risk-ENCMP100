@@ -1,15 +1,18 @@
 import numpy as np
 
 class territory():
-    def __init__(self,name,colorzone,pos,owner=None):
+    def __init__(self,name,colorzone,pos,neighbour,owner=None):
         self.__name=name
         self.__owner=owner
         self.__pos=pos
         self.__colorzone=colorzone
+        self.__neighbour=neighbour
     def getOwner(self):
         return self.__owner
     def changeOwner(self,newowner):
         self.__owner=newowner
+    def getNeighbour(self):
+        return self.__neighbour
     def getTroopcount(self):
         if self.__owner!=None:
             return self.__owner.army.getTroopcount[self]
