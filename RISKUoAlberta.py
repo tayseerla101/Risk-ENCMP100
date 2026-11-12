@@ -19,7 +19,7 @@ class territory():
         return self.__neighbour
     def getTroopcount(self):
         if self.__owner!=None:
-            return self.__owner.army.getTroopcount[self]
+            return self.__owner.army.getTroopcount(self)
         else:
             return 0
     def getPos(self):
@@ -36,7 +36,11 @@ class army():
         self.__troops={"undefined":troopcount}
         self.__troopcount=troopcount
     def addTroop(self,territory,count):
-        self.__troops[territory]+=count
+        try:
+            self.__troops[territory]+=count
+        except KeyError:
+            self.__troops[territory]=0
+            self.__troops[territory]+=count
     def delTroop(self,territory,count):
         self.__troops[territory]-=count
     def moveTroop(self,initialterritory,finalterritory,count):
@@ -71,6 +75,7 @@ class Player():
     def addTerrirory(self,territory):
         self.__territory.append(territory)
         territory.changeOwner(self)
+        self.army.addTroop(territory, 0)
     def delTerrirory(self,territory):
         self.__territory.remove(territory)
         territory.changeOwner(None)
