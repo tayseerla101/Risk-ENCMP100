@@ -43,7 +43,7 @@ class army():
         try:
             self.__troops[initialterritory]-=count
             self.__troops[finalterritory]+=count
-        except KeyError():
+        except KeyError:
             self.__troops[initialterritory]-=count
             self.__troops[finalterritory]=count
     def getTroopcount(self,territory):
