@@ -377,7 +377,7 @@ def initialdiceroll(players):
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
     players=[]
-    Troopspp = 100
+    Troopspp = 40
 
     #populating player list and asking for player names
     for plr in range(1,No_players+1):
