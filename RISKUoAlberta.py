@@ -377,7 +377,7 @@ def initialdiceroll(players):
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
     players=[]
-    Troopspp = 40
+    Troopspp = 4
 
     #populating player list and asking for player names
     for plr in range(1,No_players+1):
@@ -393,7 +393,9 @@ def playerInitialise(No_players):
 
 def place_troops(players,emp=False):
     if emp:
-        emp_terr = [_ for _ in TERRITORY_DATA]
+        print("Claim all empty terrirtories")
+        #emp_terr = [_ for _ in TERRITORY_DATA]
+        emp_terr=[1,2,3]
         #Initial place to dill all terittories
         while len(emp_terr) != 0:
             for player in players:
@@ -410,6 +412,7 @@ def place_troops(players,emp=False):
                 drawMap()
                 emp_terr.remove(capt_terr)
                 
+    print("All territories occupied, distribute remaining troops to owned territories")
     #After all are full
     Done=False
     while not Done:
@@ -424,9 +427,12 @@ def place_troops(players,emp=False):
             player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
             drawMap()
 
+def Movetroops(player):
+    pass
+
 def Attack(player):
     playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
-    while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr]<2):
+    while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
         if playerterr==0:
             return 0
         if TERRITORY_DATA[playerterr].getOwner()!=player:
@@ -434,7 +440,7 @@ def Attack(player):
         elif player.army.getTroopcount(TERRITORY_DATA[playerterr]<2):
             print("You need atleast 2 troops in this terrirory to attack.")
         playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
-    oppterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
+    oppterr=validInput((0,27), "What territory do you want to attack", "Invalid territory number")
     while oppterr==0 or TERRITORY_DATA[oppterr].getOwner()==player or (oppterr not in TERRITORY_DATA[playerterr].getNeighbour()):
         if oppterr==0:
             return 0
@@ -442,10 +448,10 @@ def Attack(player):
             print("You cant attack yourself")
         elif oppterr not in TERRITORY_DATA[playerterr].getNeighbour():
             print("This terrirory doesnt neighbour the chosen terrirory used to attack")
-        playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
+        playerterr=validInput((0,27), "What territory do you want to attack", "Invalid territory number")
     attacking=True
     while attacking:
-        maxattacktroops=player.army.getTroopcount(TERRITORY_DATA[playerterr]-1)
+        maxattacktroops=player.army.getTroopcount(TERRITORY_DATA[playerterr])-1
         if maxattacktroops>3:
             maxattacktroops=3
         attackingtroops=validInput((1,maxattacktroops),"How many troops to attack?","Invalid input, ensure you have chosen enough troops such that atleast one remains behind(Maximum of 3 troops at a time).")
@@ -482,7 +488,7 @@ def Attack(player):
         for stat in stats:
             print(stat, stats[stat])
         print()
-        if player.army.getTroopcount(TERRITORY_DATA[playerterr]-1)==0:
+        if player.army.getTroopcount(TERRITORY_DATA[playerterr])-1==0:
             print("Cant attack anymore, no more troops left to attack")
             return 0
         if TERRITORY_DATA[oppterr].getOwner().army.getTroopcount(TERRITORY_DATA[oppterr])==0:
@@ -532,24 +538,23 @@ def main():
             while True:
                 if player.army.getTroopcount("*")==0:
                     activeplayers.remove(player)
-                print(f"{player.getName()}'s turn")
-                print("""
-                      Choices:
-                      1)Attack
-                      2)Move
-                      3)Pass
-                      """)
-                choice=validInput((1,3),"What do you want to do?(Enter number corresponding to choice)", "Invalid choice. Please choose again.")
-                print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
-                if choice==1:
-                    res=Attack(activeplayers)
-                    if res==0:
-                        continue
                     break
+                print(f"{player.getName()}'s turn")
+                print("Choices:")
+                print("1)Attack")
+                print("2)Move")
+                print("3)Pass")
+                choice=validInput((1,3),"What do you want to do?(Enter number corresponding to choice)", "Invalid choice. Please choose again.")
+                if choice==1:
+                    print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
+                    Attack(player)
+                    continue
                 elif choice==2:
-                    res=Movetroops()
+                    print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
+                    Movetroops()
+                    continue
                 else:
-                    continue #pass option
+                    break #pass option
     
     print("Game Over")
     print("WINNER is {activeplayers[0].getName()}")
