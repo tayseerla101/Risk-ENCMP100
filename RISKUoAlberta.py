@@ -594,6 +594,7 @@ def main():
         for player in activeplayers.copy():
             while True:
                 if player.army.getTroopcount("*")==0:
+                    print(f"{player.getName()} is eliminated!")
                     activeplayers.remove(player)
                     break
                 player.army.addTroop("undefined", len(player.getTerritories())//3)
