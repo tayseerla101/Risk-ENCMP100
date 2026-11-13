@@ -426,7 +426,7 @@ def initialdiceroll(players):
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
     players=[]
-    Troopspp = 4
+    Troopspp = 40
 
     #populating player list and asking for player names
     for plr in range(1,No_players+1):
@@ -443,8 +443,7 @@ def playerInitialise(No_players):
 def place_troops(players,emp=False):
     if emp:
         print("Claim all empty terrirtories")
-        #emp_terr = [_ for _ in TERRITORY_DATA]
-        emp_terr=[1,2,3]
+        emp_terr = [_ for _ in TERRITORY_DATA]
         #Initial place to dill all terittories
         while len(emp_terr) != 0:
             for player in players:
