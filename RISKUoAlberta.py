@@ -42,10 +42,11 @@ class army():
         try:
             self.__troops[territory]+=count
         except KeyError:
-            self.__troops[territory]=0
-            self.__troops[territory]+=count
+            self.__troops[territory]=count
+        self.__troopcount+=count
     def delTroop(self,territory,count):
         self.__troops[territory]-=count
+        self.__troopcount-=count
     def moveTroop(self,initialterritory,finalterritory,count):
         try:
             self.__troops[initialterritory]-=count
@@ -467,11 +468,19 @@ def place_troops(players,emp=False):
             if player.army.getTroopcount("undefined") == 0:
                 Done=True
                 break
-            print(player.getName() + "'s turn")
-            capt_terr = int(input("Choose number corresponding to territory you would like to capture?"))
+            if len(players)!=1:
+                print(player.getName() + "'s turn")
+                count=1
+            else:
+                print(f"Troops left: {player.army.getTroopcount('undefined')}")
+            capt_terr = int(input("Choose number corresponding to territory you would like to add troop(s) to."))
             while TERRITORY_DATA[capt_terr].getOwner() != player:
-                capt_terr = int(input("CAP YOU DONT OWN THAT. Choose number corresponding to territory you would like to capture?"))
-            player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
+                capt_terr = int(input("CAP YOU DONT OWN THAT. Choose number corresponding to territory taht you own and would like to add troop(s) to."))
+            
+            if len(players)==1:
+                count=validInput((1,player.army.getTroopcount("undefined")), "How many troops do you want to place. ", "Not a valid number of troops to place. Please only place the amount of troops you have left.")
+            
+            player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], count)
             drawMap()
 
 def Movetroops(player):
