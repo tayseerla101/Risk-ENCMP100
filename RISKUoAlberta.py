@@ -75,6 +75,8 @@ class Player():
         return self.__name
     def getColor(self):
         return self.__color
+    def getTerritories(self):
+        return self.__territory
     def addTerrirory(self,territory):
         self.__territory.append(territory)
         self.army.addTroop(territory, 0)
@@ -456,9 +458,8 @@ def place_troops(players,emp=False):
                 TERRITORY_DATA[capt_terr].changeOwner(player)
                 player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
                 drawMap()
-                emp_terr.remove(capt_terr)
-                
-    print("All territories occupied, distribute remaining troops to owned territories")
+                emp_terr.remove(capt_terr)            
+        print("All territories occupied, distribute remaining troops to owned territories")
     #After all are full
     Done=False
     while not Done:
@@ -579,13 +580,15 @@ def main():
     place_troops(players,True)
     
     #main game loop
-    activeplayers=players
+    activeplayers=players.copy()
     while len(activeplayers)>1:
         for player in activeplayers.copy():
             while True:
                 if player.army.getTroopcount("*")==0:
                     activeplayers.remove(player)
                     break
+                player.army.addTroop("undefined", len(player.getTerritories())//3)
+                place_troops([player])
                 print(f"{player.getName()}'s turn")
                 print("Choices:")
                 print("1)Attack")
@@ -601,6 +604,7 @@ def main():
                     Movetroops()
                     continue
                 else:
+                    
                     break #pass option
     
     print("Game Over")
