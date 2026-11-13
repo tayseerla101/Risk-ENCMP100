@@ -483,7 +483,45 @@ def place_troops(players,emp=False):
             drawMap()
 
 def Movetroops(player):
-    pass
+    start = validInput((0,27), "Which teritorry would you like to move your troops from", "Invalid territory number")
+    if start == 0:
+        return 0
+    while not((TERRITORY_DATA[start] in player.getTerritories()) and player.army.getTroopcount(TERRITORY_DATA[start]) > 1) :
+        start = validInput((0,27), "You dont own the territory or don't have enough troops", "Invalid territory number")
+        if start == 0:
+            return 0
+    end = validInput((0,27), "Which teritorry would you like to move your troops to", "Invalid territory number")
+    if end == 0:
+        return 0
+    while not(TERRITORY_DATA[end] in player.getTerritories()) or start==end:
+        end = validInput((0,27), "Invalid territory number", "Invalid territory number")
+        if end == 0:
+            return 0
+    noTroops = validInput((1,player.army.getTroopcount(TERRITORY_DATA[start]) - 1), "How many troops you would like to move", "Invalid number of troops")
+    
+    
+    newTd = TERRITORY_DATA.copy()
+    found = False
+    neighset = {start}
+    
+    while found == False and len(neighset) != 0:
+        for terr in neighset.copy():
+            for neighbour in TERRITORY_DATA[terr].getNeighbour():
+                if (TERRITORY_DATA[neighbour] in player.getTerritories()) and (neighbour in newTd):
+                    neighset.add(neighbour)                                       
+            neighset.remove(terr)
+            newTd.pop(terr)
+            if end in neighset:
+                found = True
+    if found == True:
+        player.army.moveTroop(TERRITORY_DATA[start],TERRITORY_DATA[end],noTroops)
+    else:
+        print("No route")
+        return 0
+    drawMap()
+    return 0
+                
+        
 
 def Attack(player):
     playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
