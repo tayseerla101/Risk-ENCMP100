@@ -592,13 +592,16 @@ def main():
     activeplayers=players.copy()
     while len(activeplayers)>1:
         for player in activeplayers.copy():
+            added=False
             while True:
                 if player.army.getTroopcount("*")==0:
                     print(f"{player.getName()} is eliminated!")
                     activeplayers.remove(player)
                     break
-                player.army.addTroop("undefined", len(player.getTerritories())//3)
-                place_troops([player])
+                if not added:
+                    player.army.addTroop("undefined", len(player.getTerritories())//3)
+                    place_troops([player])
+                    added=True
                 print(f"{player.getName()}'s turn")
                 print("Choices:")
                 print("1)Attack")
@@ -613,8 +616,7 @@ def main():
                     print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
                     Movetroops()
                     continue
-                else:
-                    
+                else:    
                     break #pass option
     
     print("Game Over")
