@@ -14,7 +14,10 @@ class territory():
     def getOwner(self):
         return self.__owner
     def changeOwner(self,newowner):
+        if self.__owner!=None:
+            self.__owner.delTerritory(self)
         self.__owner=newowner
+        self.__owner.addTerrirory(self)
     def getNeighbour(self):
         return self.__neighbour
     def getTroopcount(self):
@@ -74,11 +77,9 @@ class Player():
         return self.__color
     def addTerrirory(self,territory):
         self.__territory.append(territory)
-        territory.changeOwner(self)
         self.army.addTroop(territory, 0)
-    def delTerrirory(self,territory):
+    def delTerritory(self,territory):
         self.__territory.remove(territory)
-        territory.changeOwner(None)
     def DEBUG(self):
         return(self.__name,
         self.__color,
@@ -452,7 +453,7 @@ def place_troops(players,emp=False):
                 while not(capt_terr in emp_terr):
                     capt_terr = int(input("Invalid location or already occupied, try again \n"))
                 
-                player.addTerrirory(TERRITORY_DATA[capt_terr])
+                TERRITORY_DATA[capt_terr].changeOwner(player)
                 player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
                 drawMap()
                 emp_terr.remove(capt_terr)
@@ -506,7 +507,7 @@ def Attack(player):
         defendingtroops=validInput((1,maxdefendingtroops),f"{TERRITORY_DATA[oppterr].getOwner().getName()}, How many troops to defend?","Invalid input, maximum of 2 at a time, or you may not have the number of troops specified")    
         attackingdice=rollDice(attackingtroops)
         defendingdice=rollDice(defendingtroops)
-        results=[[f"Attacker, {player.getName()}",f"Defender, {TERRITORY_DATA[oppterr].getOwner().getName()}"],"Result"]
+        results=[[f"Attacker ({player.getName()})",f"Defender ({TERRITORY_DATA[oppterr].getOwner().getName()})","Result"]]
         while len(attackingdice)<len(defendingdice):
             attackingdice.append("-")
         while len(attackingdice)>len(defendingdice):
@@ -516,19 +517,19 @@ def Attack(player):
         stats={"Attacker":0,"Defender":0}#troops lost
         for roll in range(min(attackingtroops,defendingtroops)):
             if attackingdice[roll]>defendingdice[roll]:
-                results[roll][2] = f"Attacker, {player.getName()}, won"
+                results[roll+1][2] = f"Attacker ({player.getName()}) won"
                 stats["Defender"]+=1
-                TERRITORY_DATA[oppterr].getOwner().army.delTerrirory[TERRITORY_DATA[oppterr],1]
+                TERRITORY_DATA[oppterr].getOwner().army.delTroop(TERRITORY_DATA[oppterr],1)
             elif attackingdice[roll]==defendingdice[roll]:
-                results[roll][2] = "Draw"
+                results[roll+1][2] = "Draw"
                 stats["Attacker"]+=1
                 player.army.delTroop(TERRITORY_DATA[playerterr],1)
             else:
-                results[roll][2] = f"Defender, {TERRITORY_DATA[oppterr].getOwner().getName()}, won"
+                results[roll+1][2] = f"Defender ({TERRITORY_DATA[oppterr].getOwner().getName()}) won"
                 stats["Attacker"]+=1
                 player.army.delTroop(TERRITORY_DATA[playerterr],1)
         for row in results:
-            print(f"{row[0]}:<5s {row[1]}:^5s {row[2]}:>5s")
+            print(f"{row[0]:<20} {row[1]:^20} {row[2]:>20}")
         print("Troops lost")
         for stat in stats:
             print(stat, stats[stat])
@@ -539,11 +540,12 @@ def Attack(player):
         if TERRITORY_DATA[oppterr].getOwner().army.getTroopcount(TERRITORY_DATA[oppterr])==0:
             print("Attack won")
             TERRITORY_DATA[oppterr].changeOwner(player)
-            player.army.Movetroop(TERRITORY_DATA[playerterr],TERRITORY_DATA[oppterr],attackingtroops)
+            player.army.moveTroop(TERRITORY_DATA[playerterr],TERRITORY_DATA[oppterr],attackingtroops)
         print()
         print("Continue attacking?")
         print("1)Yes")
         print("2)No")
+        drawMap()
         choice=validInput((1,2), "", "Invalid choice, Please enter 1 for yes, 2 for no.")
         if choice == 2:
             attacking=False
