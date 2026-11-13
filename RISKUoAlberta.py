@@ -153,28 +153,28 @@ def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
 
 #%% Territory data       
 TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130),(2,6)),
-                  2:territory('South Field', 'Red', (288, 90),(1,6,3)),
+                  2:territory('South Field', 'Red', (288, 95),(1,6,3)),
                   3:territory('Lister Centre', 'Red', (485, 120),(2,6,4,14)),
                   4:territory('Jubilee Auditorium', 'Red', (435, 310),(3,5,6,15)),
-                  5:territory('ECHA', 'Red', (385, 427.5),(6,4,9)),
+                  5:territory('ECHA', 'Red', (335, 447.5),(6,4,9)),
                   6:territory('Heating Plannt', 'Red', (290, 250),(1,2,3,4,5)),
-                  7:territory('Corbett Hall', 'Blue', (110, 560),(8,11)),
-                  8:territory('CBS', 'Blue', (222, 565),(7,9,11)),
-                  9:territory('U Alberta Hospital', 'Blue', (410, 567),(5,8,10,12,13)),
-                  10:territory('Katz', 'Blue', (566, 550),(9,13,16)),
-                  11:territory('CPPB', 'Blue', (245, 715),(7,8,12)),
-                  12:territory('Garneau', 'Blue', (386.5, 715),(11,9,13)),
-                  13:territory('Newton Place', 'Blue', (520, 712),(9,10,12,17)),
-                  14:territory('Varsity Commons', 'Green', (710, 163),(3,15,23)),
+                  7:territory('Corbett Hall', 'Blue', (100, 570),(8,11)),
+                  8:territory('CBS', 'Blue', (242, 570),(7,9,11)),
+                  9:territory('U Alberta Hospital', 'Blue', (400, 570),(5,8,10,12,13)),
+                  10:territory('Katz', 'Blue', (590, 570),(9,13,16)),
+                  11:territory('CPPB', 'Blue', (245, 730),(7,8,12)),
+                  12:territory('Garneau', 'Blue', (386.5, 730),(11,9,13)),
+                  13:territory('Newton Place', 'Blue', (520, 725),(9,10,12,17)),
+                  14:territory('Varsity Commons', 'Green', (710, 178),(3,15,23)),
                   15:territory('VVC', 'Green', (710, 340), (4,14,22,23,16)),
                   16:territory('Education Centre', 'Green', (710, 561),(10,15,22,20,19,18,17)),
-                  17:territory('TC/TEL', 'Green', (672, 720),(13,16,18)),
+                  17:territory('TEL', 'Green', (672, 720),(13,16,18)),
                   18:territory('FAB', 'Green', (748, 715),(16,17,19)),
-                  19:territory('HUB', 'Green', (900, 625),(16,18,20,26)),
-                  20:territory('Rutherford', 'Green', (900, 543),(16,19,21,22,26)),
-                  21:territory('Quad/CAB', 'Green', (915, 450),(20,22,24,26)),
-                  22:territory('SUB', 'Green', (855, 338),(15,16,20,21,24,23)),
-                  23:territory('NREF', 'Green', (855, 200),(14,15,22,24)),
+                  19:territory('HUB', 'Green', (900, 650),(16,18,20,26)),
+                  20:territory('Rutherford', 'Green', (900, 580),(16,19,21,22,26)),
+                  21:territory('Quad/CAB', 'Green', (915, 465),(20,22,24,26)),
+                  22:territory('SUB', 'Green', (850, 350),(15,16,20,21,24,23)),
+                  23:territory('NREF', 'Green', (850, 200),(14,15,22,24)),
                   24:territory('ETLC', 'Green', (975, 250),(23,22,21,26,25)),
                   25:territory('NINT', 'Green', (1130, 220),(24,26,27)),
                   26:territory('CCIS', 'Green', (1070, 430),(19,20,21,24,25,27)),
@@ -222,12 +222,12 @@ def drawMap():
         placed_pieces[capt_terr]={}
         if TERRITORY_DATA[capt_terr].getOwner()!=None:
             placed_pieces[capt_terr]["cannon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()//10)
-            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),(TERRITORY_DATA[capt_terr].getTroopcount()%10)//5)
-            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()%5)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),(TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["cannon"][3]*10)//5)
+            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],TERRITORY_DATA[capt_terr].getOwner().getColor(),TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["cannon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
         else:
             placed_pieces[capt_terr]["cannon"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()//10)
-            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,(TERRITORY_DATA[capt_terr].getTroopcount()%10)//5)
-            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()%5)
+            placed_pieces[capt_terr]["horse"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,(TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["cannon"][3]*10)//5)
+            placed_pieces[capt_terr]["infantry"]=(TERRITORY_DATA[capt_terr].getPos()[0],TERRITORY_DATA[capt_terr].getPos()[1],None,TERRITORY_DATA[capt_terr].getTroopcount()-placed_pieces[capt_terr]["cannon"][3]*10-placed_pieces[capt_terr]["horse"][3]*5)
     img = Image.open('map.jpeg')
     plt.margins(x=0,y=0)
     plt.imshow(img)
@@ -235,46 +235,46 @@ def drawMap():
     plt.plot(155,110,"w",marker= r"$\text{1. CROSS}$", ms=24, mew = 0.1, alpha = 0.5)
     plt.plot(155,130,"w",marker= r"$\text{CANCER}$", ms=22, mew = 0.1,alpha = 0.5)
     plt.plot(155,150,"w",marker= r"$\text{INSTITUTE}$", ms=25,mew = 0.1,alpha = 0.5)
-    plt.plot(288,90,"w",marker= r"$\text{2. SOUTH}$", ms=19,mew = 0.1,alpha = 0.5)
-    plt.plot(288,110,"w",marker= r"$\text{FIELD}$", ms=15,mew = 0.1,alpha = 0.5)
-    plt.plot(485,110,"w",marker= r"$\text{3. LISTER}$", ms=18,mew = 0.1,alpha = 0.5)
-    plt.plot(485,130,"w",marker= r"$\text{CENTRE}$", ms=20,mew = 0.1,alpha = 0.5)
-    plt.plot(435,300,"w",marker= r"$\text{4. JUBILEE}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(288,75,"w",marker= r"$\text{2. SOUTH}$", ms=23,mew = 0.1,alpha = 0.5)
+    plt.plot(288,95,"w",marker= r"$\text{FIELD}$", ms=15,mew = 0.1,alpha = 0.5)
+    plt.plot(485,110,"w",marker= r"$\text{3. LISTER}$", ms=25,mew = 0.1,alpha = 0.5)
+    plt.plot(485,130,"w",marker= r"$\text{CENTRE}$", ms=21,mew = 0.1,alpha = 0.5)
+    plt.plot(435,300,"w",marker= r"$\text{4. JUBILEE}$", ms=24,mew = 0.1,alpha = 0.5)
     plt.plot(435,320,"w",marker= r"$\text{AUDITORIUM}$", ms=30,mew = 0.1,alpha = 0.5)
-    plt.plot(385,427.5,"w",marker= r"$\text{5. ECHA}$", ms=20,mew = 0.1,alpha = 0.5)
-    plt.plot(290,240,"w",marker= r"$\text{6. HEATING}$", ms=25,mew = 0.1,alpha = 0.5)
-    plt.plot(290,260,"w",marker= r"$\text{PLANT}$", ms=20,mew = 0.1,alpha = 0.5)
+    plt.plot(385,427.5,"w",marker= r"$\text{5. ECHA}$", ms=22,mew = 0.1,alpha = 0.5)
+    plt.plot(290,240,"w",marker= r"$\text{6. HEATING}$", ms=30,mew = 0.1,alpha = 0.5)
+    plt.plot(290,260,"w",marker= r"$\text{PLANT}$", ms=17,mew = 0.1,alpha = 0.5)
     
-    plt.plot(110,550,"w",marker= r"$\text{7. CORBETT}$", ms=24,mew = 0.2,alpha = 0.5)
-    plt.plot(110,570,"w",marker= r"$\text{HALL}$", ms=15,mew = 0.2,alpha = 0.5)
-    plt.plot(222,565,"w",marker= r"$\text{8. CBS}$", ms=13,mew = 0.2,alpha = 0.5)
-    plt.plot(410,555,"w",marker= r"$\text{9. U ALBERTA}$", ms=34,mew = 0.2,alpha = 0.5)
-    plt.plot(410,579,"w",marker= r"$\text{HOSPITAL}$", ms=27,mew = 0.2,alpha = 0.5)
-    plt.plot(566,550,"w",marker= r"$\text{10. KATZ}$", ms=14,mew = 0.2,alpha = 0.5)
-    plt.plot(245,715,"w",marker= r"$\text{11. CPPB}$", ms=18,mew = 0.2,alpha = 0.5)
-    plt.plot(386.5,715,"w",marker= r"$\text{12. GARNEAU}$", ms=18,mew = 0.1,alpha = 0.5)
-    plt.plot(520,700,"w",marker= r"$\text{13. NEWTON}$", ms=25,mew = 0.2,alpha = 0.5)
-    plt.plot(520,725,"w",marker= r"$\text{PLACE}$", ms=20,mew = 0.2,alpha = 0.5)
+    plt.plot(110,550,"w",marker= r"$\text{7. CORBETT}$", ms=28,mew = 0.2,alpha = 0.5)
+    plt.plot(110,570,"w",marker= r"$\text{HALL}$", ms=13,mew = 0.2,alpha = 0.5)
+    plt.plot(222,550,"w",marker= r"$\text{8. CBS}$", ms=16,mew = 0.2,alpha = 0.5)
+    plt.plot(410,555,"w",marker= r"$\text{9. U ALBERTA}$", ms=36,mew = 0.2,alpha = 0.5)
+    plt.plot(411,579,"w",marker= r"$\text{HOSPITAL}$", ms=27,mew = 0.2,alpha = 0.5)
+    plt.plot(566,550,"w",marker= r"$\text{10. KATZ}$", ms=16,mew = 0.2,alpha = 0.5)
+    plt.plot(245,715,"w",marker= r"$\text{11. CPPB}$", ms=22,mew = 0.2,alpha = 0.5)
+    plt.plot(386.5,705,"w",marker= r"$\text{12.}$", ms=6,mew = 0.1,alpha = 0.7)
+    plt.plot(386.5,725,"w",marker= r"$\text{GARNEAU}$", ms=18,mew = 0.1,alpha = 0.7)
+    plt.plot(520,705,"w",marker= r"$\text{13. NEWTON}$", ms=27,mew = 0.2,alpha = 0.5)
+    plt.plot(520,725,"w",marker= r"$\text{PLACE}$", ms=15,mew = 0.2,alpha = 0.5)
     
-    plt.plot(710,153,"w",marker= r"$\text{14. VARSITY}$", ms=22,mew = 0.2,alpha = 0.5)
-    plt.plot(710,173,"w",marker= r"$\text{COMMONS}$", ms=25,mew = 0.2,alpha = 0.5)
+    plt.plot(710,153,"w",marker= r"$\text{14. VARSITY}$", ms=26,mew = 0.2,alpha = 0.5)
+    plt.plot(710,173,"w",marker= r"$\text{COMMONS}$", ms=24,mew = 0.2,alpha = 0.5)
     plt.plot(710,340,"w",marker= r"$\text{15. VVC}$", ms=22,mew = 0.2,alpha = 0.5)
-    plt.plot(710,550,"w",marker= r"$\text{16. EDUCATION}$", ms=30,mew = 0.2,alpha = 0.5)
-    plt.plot(710,573,"w",marker= r"$\text{CENTRE}$", ms=25,mew = 0.2,alpha = 0.5)
-    plt.plot(672,710,"w",marker= r"$\text{17. TC/}$", ms=10,mew = 0.2,alpha = 0.5)
-    plt.plot(672,730,"w",marker= r"$\text{TEL}$", ms=10,mew = 0.2,alpha = 0.5)
-    plt.plot(748,715,"w",marker= r"$\text{18. FAB}$", ms=12,mew = 0.2,alpha = 0.5)
-    plt.plot(900,625,"w",marker= r"$\text{19. HUB}$", ms=15,mew = 0.2,alpha = 0.5)
-    plt.plot(900,543,"w",marker= r"$\text{20. RUTHERFORD}$", ms=28,mew = 0.2,alpha = 0.5)
-    plt.plot(915,440,"w",marker= r"$\text{21. QUAD/}$", ms=18,mew = 0.2,alpha = 0.5)
-    plt.plot(915,459,"w",marker= r"$\text{CAB}$", ms=12,mew = 0.2,alpha = 0.5)
-    plt.plot(855,338,"w",marker= r"$\text{22. SUB}$", ms=14,mew = 0.2,alpha = 0.5)
-    plt.plot(855,200,"w",marker= r"$\text{23. NREF}$", ms=17,mew = 0.2,alpha = 0.5)
-    plt.plot(975,250,"w",marker= r"$\text{24. ETLC}$", ms=19,mew = 0.2,alpha = 0.5)
-    plt.plot(1130,220,"w",marker= r"$\text{25. NINT}$", ms=19,mew = 0.2,alpha = 0.5)
-    plt.plot(1070,430,"w",marker= r"$\text{26. CCIS}$", ms=19,mew = 0.2,alpha = 0.5)
-    plt.plot(1200,530,"w",marker= r"$\text{27. FOREST}$", ms=23,mew = 0.2,alpha = 0.5)
-    plt.plot(1200,555,"w",marker= r"$\text{RESERVE}$", ms=27,mew = 0.2,alpha = 0.5)
+    plt.plot(710,550,"w",marker= r"$\text{16. EDUCATION}$", ms=32,mew = 0.2,alpha = 0.5)
+    plt.plot(710,568,"w",marker= r"$\text{CENTRE}$", ms=17,mew = 0.2,alpha = 0.5)
+    plt.plot(672,710,"w",marker= r"$\text{17. TEL}$", ms=16,mew = 0.2,alpha = 0.7)
+    plt.plot(748,710,"w",marker= r"$\text{18. FAB}$", ms=17,mew = 0.2,alpha = 0.5)
+    plt.plot(900,625,"w",marker= r"$\text{19. HUB}$", ms=21,mew = 0.2,alpha = 0.5)
+    plt.plot(900,553,"w",marker= r"$\text{20. RUTHERFORD}$", ms=38,mew = 0.2,alpha = 0.5)
+    plt.plot(915,440,"w",marker= r"$\text{21. QUAD/}$", ms=23,mew = 0.2,alpha = 0.5)
+    plt.plot(915,459,"w",marker= r"$\text{CAB}$", ms=10,mew = 0.2,alpha = 0.5)
+    plt.plot(855,338,"w",marker= r"$\text{22. SUB}$", ms=22,mew = 0.2,alpha = 0.5)
+    plt.plot(852,200,"w",marker= r"$\text{23. NREF}$", ms=24,mew = 0.2,alpha = 0.5)
+    plt.plot(975,250,"w",marker= r"$\text{24. ETLC}$", ms=24,mew = 0.2,alpha = 0.5)
+    plt.plot(1130,220,"w",marker= r"$\text{25. NINT}$", ms=26,mew = 0.2,alpha = 0.5)
+    plt.plot(1070,430,"w",marker= r"$\text{26. CCIS}$", ms=26,mew = 0.2,alpha = 0.5)
+    plt.plot(1200,530,"w",marker= r"$\text{27. FOREST}$", ms=29,mew = 0.2,alpha = 0.5)
+    plt.plot(1200,555,"w",marker= r"$\text{RESERVE}$", ms=24,mew = 0.2,alpha = 0.5)
     
     plt.xticks([])
     plt.yticks([])
@@ -285,10 +285,55 @@ def drawMap():
             color = placed_pieces[i][piece][2]
             count = placed_pieces[i][piece][3]
             if piece == "infantry" and count != 0:
+                if i == 17 or i == 18:
+                    x = x + 20
+                    y = y + 10
                 infantry(x, y, color, count)
             elif piece == "horse" and count != 0:
+                if i == 17 or i == 18:
+                    x = x - 30
+                    y = y + 65
+                if i == 10:
+                    x = x - 45
+                    y = y + 60
+                if i == 8:
+                    x = x - 43
+                    y = y + 55
+                if i == 5:
+                    x = x - 60
+                    y = y + 35
                 horse(x, y, color, count)
             elif piece == "cannon" and count != 0:
+                if i == 26:
+                    x = x - 15
+                if i == 22:
+                    y = y - 30
+                if i == 21:
+                    y = y - 28
+                if i == 19:
+                    y = y - 45
+                if i == 20:
+                    x = x - 95 
+                    y = y - 90
+                if i == 17 or i == 18:
+                    x = x - 20
+                if i == 14:
+                    y = y - 28
+                if i == 10:
+                    x = x - 35
+                if i == 11 or i == 12 or i == 13:
+                    y = y - 20
+                    x = x - 10
+                if i == 8 or i == 9:
+                    x = x - 15
+                    y = y - 10
+                if i == 7:
+                    y = y - 15
+                if i == 5:
+                    x = x + 115
+                    y = y - 58
+                if i == 2:
+                    y = y - 17
                 cannon(x, y, color, count)
     plt.show()
     return()
@@ -302,8 +347,8 @@ def infantry(x,y,color,count):
         (0.0, -0.3), (-0.15, -1.0), (-0.3, -1.0),            
         (-0.3, 0.5), (-0.2, 0.7), (-0.25, 0.8),              
     ]
-    plt.plot(x,y, color , marker = infantry_des, ms = 10, mew = 0.005, zorder = 3)
-    plt.plot(x+20 , y, color, marker= f"$x{count}$",ms = 20, zorder=3)
+    plt.plot(x-40, y-50, color , marker = infantry_des, ms = 9, mew = 0.005, zorder = 3)
+    plt.plot(x-20, y-50, color, marker= f"$x{count}$",ms = 7, zorder=3, mew= 0.5)
     
 def horse(x,y,color,count):
     horse_des = [
@@ -317,8 +362,8 @@ def horse(x,y,color,count):
         (0.46, -0.50), (0.50, -0.98), (0.64, -0.98), (0.58, -0.45), (0.55, -0.10),
         (0.62, 0.10), (0.70, 0.30), (0.80, 0.30), (0.92, 0.24),
     ]
-    plt.plot(x,y,color,marker = horse_des, ms=10, mew= 0.005, zorder = 3)
-    plt.plot(x+20 , y, color, marker= f"$x{count}$",ms = 20, zorder=3)
+    plt.plot(x+15,y-50,color,marker = horse_des, ms=9, mew= 0.005, zorder = 3)
+    plt.plot(x+45 , y-50, color, marker= f"$x{count}$",ms = 7, zorder=3, mew = 0.5)
 
     
 def cannon(x,y,color,count):
@@ -329,8 +374,8 @@ def cannon(x,y,color,count):
         (-0.38, -0.40), (-0.36, -0.52), (-0.31, -0.62), (-0.22, -0.71), (-0.12, -0.76),
         (0.00, -0.78), (0.12, -0.76), (0.22, -0.71), (0.31, -0.62), (0.36, -0.52)
     ]
-    plt.plot(x, y, color,marker = cannon_des, ms = 11, zorder = 3)
-    plt.plot(x+20 , y, color, marker= f"$x{count}$",ms = 20, zorder=3)
+    plt.plot(x, y+40, color,marker = cannon_des, ms = 9, zorder = 3)
+    plt.plot(x+35 , y+40, color, marker= f"$x{count}$",ms = 7, zorder=3, mew = 0.5)
 
 
 
