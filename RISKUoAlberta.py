@@ -88,9 +88,9 @@ class Player():
 def rollDice(count,descending=True):
     rolls=np.random.randint(1,7,count)
     if descending:
-        return np.sort(rolls,descending=True)
+        return np.sort(rolls,descending=True).tolist()
     else:
-        return np.sort(rolls)
+        return np.sort(rolls).tolist()
 
 def playerReorder(players,nextplayer):
     newplayers=[]
@@ -466,10 +466,10 @@ def Attack(player):
             attackingdice.append("-")
         while len(attackingdice)>len(defendingdice):
             defendingdice.append("-")
-        for roll in max(attackingtroops,defendingtroops):
+        for roll in range(max(attackingtroops,defendingtroops)):
             results.append([attackingdice[roll],defendingdice[roll],"Discarded"])
         stats={"Attacker":0,"Defender":0}#troops lost
-        for roll in min(attackingtroops,defendingtroops):
+        for roll in range(min(attackingtroops,defendingtroops)):
             if attackingdice[roll]>defendingdice[roll]:
                 results[roll][2] = f"Attacker, {player.getName()}, won"
                 stats["Defender"]+=1
