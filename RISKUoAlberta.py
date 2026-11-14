@@ -527,7 +527,7 @@ def Attack(player):
             return 0
         if TERRITORY_DATA[playerterr].getOwner()!=player:
             print("You dont own that terriritory.")
-        elif player.army.getTroopcount(TERRITORY_DATA[playerterr]<2):
+        elif player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
             print("You need atleast 2 troops in this terrirory to attack.")
         playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
     oppterr=validInput((0,27), "What territory do you want to attack", "Invalid territory number")
