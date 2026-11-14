@@ -221,6 +221,14 @@ def tutorial():
 #map gen
 
 def drawMap():
+    players = set()
+    for player in TERRITORY_DATA:
+        if TERRITORY_DATA[player].getOwner() != None:
+            players.add(TERRITORY_DATA[player].getOwner())
+    for player in players:
+        plt.plot([],[],player.getColor(),marker = "o",linestyle = "",label = player.getName())
+    if len(players) != 0:
+        plt.legend(ncol = len(players), loc = "upper right",fontsize = 7, columnspacing = 1 )
     placed_pieces={} 
     for capt_terr in TERRITORY_DATA:
         placed_pieces[capt_terr]={}
