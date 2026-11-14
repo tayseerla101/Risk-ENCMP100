@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 #%%Game Functions
-
 class territory():
     def __init__(self,name,colorzone,pos,neighbour,owner=None):
         self.__name=name
@@ -33,7 +32,6 @@ class territory():
         self.__pos,
         self.__colorzone)
         
-
 class army():
     def __init__(self,troopcount):
         self.__troops={"undefined":troopcount}
@@ -65,7 +63,6 @@ class army():
             self.__troopcount
         )
         
-
 class Player():
     def __init__(self,name,color,troopcount):
         self.__name=name
@@ -219,7 +216,6 @@ def tutorial():
     print("LETS START: CONQUER THE UoAlberta!")
 
 #map gen
-
 def drawMap():
     players = set()
     for player in TERRITORY_DATA:
@@ -389,8 +385,6 @@ def cannon(x,y,color,count):
     plt.plot(x, y+40, color,marker = cannon_des, ms = 9, zorder = 3)
     plt.plot(x+35 , y+40, color, marker= f"$x{count}$",ms = 7, zorder=3, mew = 0.5)
 
-
-
 #initial diceroll to see who starts
 def initialdiceroll(players):
     #rolling dice to start
@@ -506,12 +500,9 @@ def Movetroops(player):
         if end == 0:
             return 0
     noTroops = validInput((1,player.army.getTroopcount(TERRITORY_DATA[start]) - 1), "How many troops you would like to move", "Invalid number of troops")
-    
-    
     newTd = TERRITORY_DATA.copy()
     found = False
     neighset = {start}
-    
     while found == False and len(neighset) != 0:
         for terr in neighset.copy():
             for neighbour in TERRITORY_DATA[terr].getNeighbour():
@@ -529,8 +520,6 @@ def Movetroops(player):
     drawMap()
     return 0
                 
-        
-
 def Attack(player):
     playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
     while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
@@ -605,8 +594,7 @@ def Attack(player):
         if choice == 2:
             attacking=False
             return 0
-            
-            
+                       
 #%%main
 def main():
     drawMap()
@@ -667,9 +655,6 @@ def main():
     print("Game Over")
     print("WINNER is {activeplayers[0].getName()}")
         
-        
-    
-    
 if __name__=="__main__":
     main()
     
