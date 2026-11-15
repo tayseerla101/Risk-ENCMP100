@@ -3,7 +3,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 #%%Game Functions
-
 class territory():
     def __init__(self,name,colorzone,pos,neighbour,owner=None):
         self.__name=name
@@ -33,7 +32,6 @@ class territory():
         self.__pos,
         self.__colorzone)
         
-
 class army():
     def __init__(self,troopcount):
         self.__troops={"undefined":troopcount}
@@ -65,7 +63,6 @@ class army():
             self.__troopcount
         )
         
-
 class Player():
     def __init__(self,name,color,troopcount):
         self.__name=name
@@ -219,8 +216,15 @@ def tutorial():
     print("LETS START: CONQUER THE UoAlberta!")
 
 #map gen
-
 def drawMap():
+    players = set()
+    for player in TERRITORY_DATA:
+        if TERRITORY_DATA[player].getOwner() != None:
+            players.add(TERRITORY_DATA[player].getOwner())
+    for player in players:
+        plt.plot([],[],player.getColor(),marker = "o",linestyle = "",label = player.getName())
+    if len(players) != 0:
+        plt.legend(ncol = len(players), loc = "upper right",fontsize = 7, columnspacing = 1 )
     placed_pieces={} 
     for capt_terr in TERRITORY_DATA:
         placed_pieces[capt_terr]={}
@@ -381,8 +385,6 @@ def cannon(x,y,color,count):
     plt.plot(x, y+40, color,marker = cannon_des, ms = 9, zorder = 3)
     plt.plot(x+35 , y+40, color, marker= f"$x{count}$",ms = 7, zorder=3, mew = 0.5)
 
-
-
 #initial diceroll to see who starts
 def initialdiceroll(players):
     #rolling dice to start
@@ -494,12 +496,9 @@ def Movetroops(player):
             return 0
         end = validInput((0,27), "You dont own the territory or it cant be the same as the starting territory", "Invalid territory number")      
     noTroops = validInput((1,player.army.getTroopcount(TERRITORY_DATA[start]) - 1), "How many troops you would like to move", "Invalid number of troops")
-    
-    
     newTd = TERRITORY_DATA.copy()
     found = False
     neighset = {start}
-    
     while found == False and len(neighset) != 0:
         for terr in neighset.copy():
             for neighbour in TERRITORY_DATA[terr].getNeighbour():
@@ -517,8 +516,6 @@ def Movetroops(player):
     drawMap()
     return 0
                 
-        
-
 def Attack(player):
     playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
     while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
@@ -526,7 +523,7 @@ def Attack(player):
             return 0
         if TERRITORY_DATA[playerterr].getOwner()!=player:
             print("You dont own that terriritory.")
-        elif player.army.getTroopcount(TERRITORY_DATA[playerterr]<2):
+        elif player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
             print("You need atleast 2 troops in this terrirory to attack.")
         playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
     oppterr=validInput((0,27), "What territory do you want to attack", "Invalid territory number")
@@ -594,8 +591,7 @@ def Attack(player):
         if choice == 2:
             attacking=False
             return 0
-            
-            
+                       
 #%%main
 def main():
     drawMap()
@@ -656,9 +652,6 @@ def main():
     print("Game Over")
     print("WINNER is {activeplayers[0].getName()}")
         
-        
-    
-    
 if __name__=="__main__":
     main()
     
