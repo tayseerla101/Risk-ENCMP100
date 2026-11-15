@@ -483,20 +483,16 @@ def place_troops(players,emp=False):
             drawMap()
 
 def Movetroops(player):
-    start = validInput((0,27), "Which teritorry would you like to move your troops from", "Invalid territory number")
-    if start == 0:
-        return 0
-    while not((TERRITORY_DATA[start] in player.getTerritories()) and player.army.getTroopcount(TERRITORY_DATA[start]) > 1) :
-        start = validInput((0,27), "You dont own the territory or don't have enough troops", "Invalid territory number")
+    start = validInput((0,27), "Which territory would you like to move your troops from", "Invalid territory number")
+    while start==0 or TERRITORY_DATA[start] not in player.getTerritories() or player.army.getTroopcount(TERRITORY_DATA[start]) <= 1 :
         if start == 0:
             return 0
+        start = validInput((0,27), "You dont own the territory or don't have enough troops", "Invalid territory number") 
     end = validInput((0,27), "Which teritorry would you like to move your troops to", "Invalid territory number")
-    if end == 0:
-        return 0
-    while not(TERRITORY_DATA[end] in player.getTerritories()) or start==end:
-        end = validInput((0,27), "Invalid territory number", "Invalid territory number")
+    while end == 0 or TERRITORY_DATA[end] not in player.getTerritories() or start==end:
         if end == 0:
             return 0
+        end = validInput((0,27), "You dont own the territory or it cant be the same as the starting territory", "Invalid territory number")      
     noTroops = validInput((1,player.army.getTroopcount(TERRITORY_DATA[start]) - 1), "How many troops you would like to move", "Invalid number of troops")
     
     
@@ -588,6 +584,7 @@ def Attack(player):
             print("Attack won")
             TERRITORY_DATA[oppterr].changeOwner(player)
             player.army.moveTroop(TERRITORY_DATA[playerterr],TERRITORY_DATA[oppterr],attackingtroops)
+            return 0
         print()
         print("Continue attacking?")
         print("1)Yes")
