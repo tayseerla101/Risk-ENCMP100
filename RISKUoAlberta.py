@@ -433,6 +433,9 @@ def playerInitialise(No_players):
     #populating player list and asking for player names
     for plr in range(1,No_players+1):
         name=validInput("",f"Player {plr} Name:\n","Invalid, please enter a name.")
+        while name in plrs:
+            name=validInput("",f"Please be original Player {plr}, try again:\n","Invalid, please enter a name.")   
+        plrs.append(name)
         players.append(Player(name , colors.pop(), Troopspp-5*(No_players-2)))
     print(f"Each player gets {Troopspp-5*(No_players-2)} infantries to start.")
     print("Now each player will roll dice to decide who goes first")
