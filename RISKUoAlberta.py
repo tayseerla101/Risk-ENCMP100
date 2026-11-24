@@ -653,7 +653,7 @@ def main():
                     break #pass option
     
     print("Game Over")
-    print("WINNER is {activeplayers[0].getName()}")
+    print(f"WINNER is {activeplayers[0].getName()}")
         
 if __name__=="__main__":
     main()
