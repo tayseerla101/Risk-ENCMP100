@@ -647,7 +647,7 @@ def main():
                     continue
                 elif choice==2:
                     print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
-                    Movetroops()
+                    Movetroops(player)
                     continue
                 else:    
                     break #pass option
