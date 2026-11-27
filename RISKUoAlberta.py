@@ -431,6 +431,7 @@ def playerInitialise(No_players):
     Troopspp = 40
 
     #populating player list and asking for player names
+    plrs = []
     for plr in range(1,No_players+1):
         name=validInput("",f"Player {plr} Name:\n","Invalid, please enter a name.")
         while name in plrs:
