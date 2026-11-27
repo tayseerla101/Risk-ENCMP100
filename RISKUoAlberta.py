@@ -478,10 +478,10 @@ def place_troops(players,emp=False):
                 count=1
             else:
                 print(f"Troops left: {player.army.getTroopcount('undefined')}")
-            capt_terr = int(input("Choose number corresponding to territory you would like to add troop(s) to."))
+            capt_terr = validInput((1,27), "Choose number corresponding to territory you would like to add troop(s) to.", "Invalid territory")
             while TERRITORY_DATA[capt_terr].getOwner() != player:
-                capt_terr = int(input("CAP YOU DONT OWN THAT. Choose number corresponding to territory taht you own and would like to add troop(s) to."))
-            
+                print("You dont own this territory. Choose a number corresponding to a territory that you own and would like to add troop(s) to.")
+                capt_terr = validInput((1,27), "Choose number corresponding to territory you would like to add troop(s) to.", "Invalid territory")
             if len(players)==1:
                 count=validInput((1,player.army.getTroopcount("undefined")), "How many troops do you want to place. ", "Not a valid number of troops to place. Please only place the amount of troops you have left.")
             
