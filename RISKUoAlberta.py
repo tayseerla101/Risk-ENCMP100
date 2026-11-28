@@ -220,7 +220,7 @@ def drawMap():
         if TERRITORY_DATA[player].getOwner() != None:
             players.add(TERRITORY_DATA[player].getOwner())
     for player in players:
-        plt.plot([],[],player.getColor(),marker = "o",linestyle = "",label = player.getName())
+        plt.plot([],[],player.getColor(),marker = "o",linestyle = "",label = player.getName() if len(player.getName())<=7 else player.getName()[0:4]+"...")
     if len(players) != 0:
         plt.legend(ncol = len(players), loc = "upper right",fontsize = 7, columnspacing = 1 )
     placed_pieces={} 
@@ -432,7 +432,7 @@ def playerInitialise(No_players):
                 "b":"Blue",
                 "r":"Red"}
     players=[]
-    Troopspp = 40
+    Troopspp = 25
 
     #populating player list and asking for player names
     plrs = []
