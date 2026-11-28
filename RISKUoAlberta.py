@@ -628,6 +628,7 @@ def main():
         for player in activeplayers.copy():
             added=False
             while True:
+                print(f"{player.getName()}'s turn")
                 if player.army.getTroopcount("*")==0:
                     print(f"{player.getName()} is eliminated!")
                     activeplayers.remove(player)
@@ -636,7 +637,6 @@ def main():
                     player.army.addTroop("undefined", len(player.getTerritories())//3)
                     place_troops([player])
                     added=True
-                print(f"{player.getName()}'s turn")
                 print("Choices:")
                 print("1)Attack")
                 print("2)Move")
