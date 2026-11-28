@@ -425,6 +425,12 @@ def initialdiceroll(players):
 #Initial the players 
 def playerInitialise(No_players):
     colors=["r","b","k","g","y","w"]
+    colorsfull={"w":"White",
+                "y":"Yellow",
+                "g":"Green",
+                "k":"Black",
+                "b":"Blue",
+                "r":"Red"}
     players=[]
     Troopspp = 40
 
@@ -435,14 +441,13 @@ def playerInitialise(No_players):
         while name in plrs:
             name=validInput("",f"Please be original Player {plr}, try again:\n","Invalid, please enter a name.")   
         plrs.append(name)
-        players.append(Player(name , colors.pop(), Troopspp-5*(No_players-2)))
+        players.append(Player(name , colorsfull[colors.pop()], Troopspp-5*(No_players-2)))
     print(f"Each player gets {Troopspp-5*(No_players-2)} infantries to start.")
-    print("Now each player will roll dice to decide who goes first")
-
     #displaying all players with their respective colors
     for player in players:
         print(f"{player.getName():<15} : {player.getColor():>5}")
     return players
+    print("Now each player will roll dice to decide who goes first")
 
 def place_troops(players,emp=False):
     if emp:
