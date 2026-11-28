@@ -446,8 +446,8 @@ def playerInitialise(No_players):
     #displaying all players with their respective colors
     for player in players:
         print(f"{player.getName():<15} : {player.getColor():>5}")
-    return players
     print("Now each player will roll dice to decide who goes first")
+    return players
 
 def place_troops(players,emp=False):
     if emp:
