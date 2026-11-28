@@ -173,7 +173,7 @@ TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130),(2,6))
                   16:territory('Education Centre', 'Green', (710, 561),(10,15,22,20,19,18,17)),
                   17:territory('TEL', 'Green', (672, 720),(13,16,18)),
                   18:territory('FAB', 'Green', (748, 715),(16,17,19)),
-                  19:territory('HUB', 'Green', (900, 650),(16,18,20,26)),
+                  19:territory('HUB', 'Green', (900, 650),(16,18,20,26,27)),
                   20:territory('Rutherford', 'Green', (900, 580),(16,19,21,22,26)),
                   21:territory('Quad/CAB', 'Green', (915, 465),(20,22,24,26)),
                   22:territory('SUB', 'Green', (850, 350),(15,16,20,21,24,23)),
