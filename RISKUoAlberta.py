@@ -12,6 +12,8 @@ class territory():
         self.__neighbour=neighbour
     def getOwner(self):
         return self.__owner
+    def getColorzone(self):
+        return self.__colorzone
     def changeOwner(self,newowner):
         if self.__owner!=None:
             self.__owner.delTerritory(self)
@@ -181,6 +183,11 @@ TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130),(2,6))
                   26:territory('CCIS', 'Green', (1070, 430),(19,20,21,24,25,27)),
                   27:territory('Forest Reserve', 'Green', (1200, 542),(19,26,25))}
 
+Colorzones={"Red":[],"Blue":[],"Green":[],"rewards":{"Red":3,"Blue":4,"Green":7}}
+for terr in TERRITORY_DATA:
+    Colorzones[TERRITORY_DATA[terr].getColorzone]=Colorzones[TERRITORY_DATA[terr].getColorzone()].append(TERRITORY_DATA[terr])
+
+    
 #Prints tutorial
 def tutorial():
     print("-"*109)
@@ -432,7 +439,7 @@ def playerInitialise(No_players):
                 "b":"Blue",
                 "r":"Red"}
     players=[]
-    Troopspp = 25
+    Troopspp = 14 #25
 
     #populating player list and asking for player names
     plrs = []
@@ -524,7 +531,7 @@ def Movetroops(player):
     return 0
                 
 def Attack(player):
-    playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
+    playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
     while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
         if playerterr==0:
             return 0
@@ -532,8 +539,8 @@ def Attack(player):
             print("You dont own that terriritory.")
         elif player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
             print("You need atleast 2 troops in this terrirory to attack.")
-        playerterr=validInput((0,27), "What territory do you want to use to attack", "Invalid territory number")
-    oppterr=validInput((0,27), "What territory do you want to attack", "Invalid territory number")
+        playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
+    oppterr=validInput((0,27), "What territory do you want to ATTACK ", "Invalid territory number")
     while oppterr==0 or TERRITORY_DATA[oppterr].getOwner()==player or (oppterr not in TERRITORY_DATA[playerterr].getNeighbour()):
         if oppterr==0:
             return 0
@@ -541,7 +548,7 @@ def Attack(player):
             print("You cant attack yourself")
         elif oppterr not in TERRITORY_DATA[playerterr].getNeighbour():
             print("This terrirory doesnt neighbour the chosen terrirory used to attack")
-        playerterr=validInput((0,27), "What territory do you want to attack", "Invalid territory number")
+        oppterr=validInput((0,27), "What territory do you want to ATTACK. ", "Invalid territory number")
     attacking=True
     while attacking:
         maxattacktroops=player.army.getTroopcount(TERRITORY_DATA[playerterr])-1
@@ -589,11 +596,11 @@ def Attack(player):
             TERRITORY_DATA[oppterr].changeOwner(player)
             player.army.moveTroop(TERRITORY_DATA[playerterr],TERRITORY_DATA[oppterr],attackingtroops)
             return 0
+        drawMap()
         print()
         print("Continue attacking?")
         print("1)Yes")
         print("2)No")
-        drawMap()
         choice=validInput((1,2), "", "Invalid choice, Please enter 1 for yes, 2 for no.")
         if choice == 2:
             attacking=False
@@ -637,7 +644,12 @@ def main():
                     activeplayers.remove(player)
                     break
                 if not added:
-                    player.army.addTroop("undefined", len(player.getTerritories())//3)
+                    player.army.addTroop("undefined", len(player.getTerritories())//3)    
+                    print(f"{len(player.getTerritories())//3} troops awarded to {player.getName()} for owning {len(player.getTerritories())} territories.")
+                    for color in ["Red","Blue","Green"]:
+                        if all(terr in player.getTerritories() for terr in Colorzones[color]):
+                            print(f"{Colorzones['rewards'][color]} troops awarded to {player.getName()} for owning all the {color} territories.")
+                            player.army.addTroop("undefined", Colorzones['rewards'][color])
                     place_troops([player])
                     added=True
                 print("Choices:")
@@ -648,6 +660,7 @@ def main():
                 if choice==1:
                     print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
                     Attack(player)
+                    drawMap()
                     continue
                 elif choice==2:
                     print("You may enter 0 at any time to return to this choice menu if you decide to chnage your mind")
