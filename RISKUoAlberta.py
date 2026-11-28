@@ -28,11 +28,7 @@ class territory():
             return 0
     def getPos(self):
         return self.__pos
-    def DEBUG(self):
-        return (self.__name,
-        self.__owner,
-        self.__pos,
-        self.__colorzone)
+
         
 class army():
     def __init__(self,troopcount):
@@ -59,11 +55,7 @@ class army():
             return self.__troopcount
         else:
             return self.__troops[territory]
-    def DEBUG(self):
-        return (
-            self.__troops,
-            self.__troopcount
-        )
+
         
 class Player():
     def __init__(self,name,color,troopcount):
@@ -82,11 +74,6 @@ class Player():
         self.army.addTroop(territory, 0)
     def delTerritory(self,territory):
         self.__territory.remove(territory)
-    def DEBUG(self):
-        return(self.__name,
-        self.__color,
-        self.army,
-        self.__territory)
         
 def rollDice(count,descending=True):
     rolls=np.random.randint(1,7,count)
