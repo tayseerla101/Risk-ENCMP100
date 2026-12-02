@@ -222,7 +222,7 @@ def playerInitialise(No_players):
                 "b":"Blue",
                 "r":"Red"}
     players=[]
-    Troopspp = 14 #25
+    Troopspp = 25 #25
 
     #populating player list and asking for player names
     plrs = []
