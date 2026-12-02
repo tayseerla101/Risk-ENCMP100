@@ -2,6 +2,40 @@ from PIL import Image
 import matplotlib.pyplot as plt
 import numpy as np
 
+#%%Tutorial
+
+#Prints tutorial
+def tutorial():
+    print("-"*109)
+    print(" "*47+"\033[37mINTRODUCTION\033[0m")
+    print("In the classic 'RISK UoALBERTA‘ game of military strategy, you are battling to conquer the University Campus. To win, you must launch daring attacks, defend yourself on all fronts, and sweep across vast subsections with boldness and cunning. But remember, the dangers, as well as the rewards, are high. Just when the campus is within your grasp, your opponent might strike and take it all away!")
+    print(" "*50+"\033[37mSETUP\033[0m")
+    print("1. Select the number of players (2–6). The number of players determines how many infantry units each player starts with.")
+    print("2. Roll dice. Whoever rolls the highest number takes one Infantry piece from his or her pile and places it onto any territory on the board, thus claiming that territory.")
+    print("3. Everyone in turn places one army onto any unoccupied territory. Continue until all 27 territories have been claimed.")
+    print("4. After all 27 territories are claimed, each player in turn places one additional army onto any territory he or she already occupies. Continue in this way until everyone has run out of armies. There is no limit to the number of armies you may place onto a single territory.")
+    print(" "*50+"\033[37mPLAYING\033[0m")
+    print("Each of your turns consists of three steps, in this order:")
+    print("1. Getting and placing new armies;")
+    print("At the beginning of each turn, you'll add new armies to your territoies based on depending on: no. of territories you occupy and no. of subsection you control")
+    print("")
+    print("2. Choose whether to attack;")
+    print("You may attack an adjacent territory connected to one of your own territories on the map. You must have at least 2 infantry in the attacking territory. Announce both territories and roll the dice against the defending player.")
+    print("Attacker: Roll 1–3 dice, with at least 1 more infantry than the number of dice rolled.")
+    print("Defender: Roll 1–2 dice, with at least 2 infantry to roll 2 dice.")
+    print("Resolve the battle: Compare the highest dice. The lower roll loses 1 infantry; ties go to the defender. If both players rolled multiple dice, compare the next-highest pair as well.")
+    print("You may attack multiple territories or stop attacking at any time. If you choose not to attack, proceed to fortification.")
+    print("In a tie, the defender wins. The attacker can lose a maximum of 2 armies per roll.")
+    print("Capturing territories: After defeating the last defending army, occupy the territory immediately with at least as many armies as dice rolled in your last battle. Always leave at least one army behind in the territory you attacked from.")
+    print("Ending your attack: Stop attacking whenever you wish.")
+    print("3. Fortifying your position.")
+    print("You may end your turn with a free move, even without attacking. Move any number of armies from one territory to one adjacent territory, leaving at least one army behind. Try to reinforce borders where they’ll be useful for future attacks.")
+    print("LETS START: CONQUER THE UoAlberta!")
+    print(" "*47+"\033[37mWINNING\033[0m")
+    print("The winner is the first player to eliminate every opponent by capturing all 27 territories on the board.")
+    print("")
+    print("LETS START: CONQUER THE UoAlberta!")
+
 #%%Game Functions
 class territory():
     def __init__(self,name,colorzone,pos,neighbour,owner=None):
@@ -29,7 +63,6 @@ class territory():
     def getPos(self):
         return self.__pos
 
-        
 class army():
     def __init__(self,troopcount):
         self.__troops={"undefined":troopcount}
@@ -56,7 +89,6 @@ class army():
         else:
             return self.__troops[territory]
 
-        
 class Player():
     def __init__(self,name,color,troopcount):
         self.__name=name
@@ -141,7 +173,226 @@ def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
         valueinp=int(valueinp)
     return valueinp
 
-#%% Territory data       
+#initial diceroll to see who starts
+def initialdiceroll(players):
+    #rolling dice to start
+    highroller=None
+    highroll=0
+    draw=False
+    for player in players:
+        roll=rollDice(2)
+        if np.sum(roll)>highroll:
+            draw=False
+            highroll=np.sum(roll)
+            highroller=player
+        elif np.sum(roll)==highroll:
+            draw=True
+            highroller=[player,highroller]
+        print(f"{player.getName()} rolled a {np.sum(roll)}")
+    
+    #rolling dice again if a draw happens
+    while draw:
+        highroll=0
+        print(f"A draw occurred between {highroller[0].getName()} and {highroller[1].getName()}.")
+        print("Rerolling")
+        for player in highroller:
+            roll=rollDice(2)
+            if np.sum(roll)>highroll:
+                if highroll!=0:
+                    draw=False
+                highroll=np.sum(roll)
+                highroller=player
+            elif np.sum(roll)==highroll:
+                highroller=[player,highroller]
+            else:
+                draw=False
+            print(f"{player.getName()} rolled a {np.sum(roll)}")
+            
+            
+    #printing result on who will start
+    print(f"{highroller.getName()} rolled the highest and will start.")
+    return playerReorder(players, highroller)
+#Initial the players 
+def playerInitialise(No_players):
+    colors=["r","b","k","g","y","w"]
+    colorsfull={"w":"White",
+                "y":"Yellow",
+                "g":"Green",
+                "k":"Black",
+                "b":"Blue",
+                "r":"Red"}
+    players=[]
+    Troopspp = 14 #25
+
+    #populating player list and asking for player names
+    plrs = []
+    for plr in range(1,No_players+1):
+        name=validInput("",f"Player {plr} Name:\n","Invalid, please enter a name.")
+        while name in plrs:
+            name=validInput("",f"Please be original Player {plr}, try again:\n","Invalid, please enter a name.")   
+        plrs.append(name)
+        players.append(Player(name , colorsfull[colors.pop()], Troopspp-5*(No_players-2)))
+    print(f"Each player gets {Troopspp-5*(No_players-2)} infantries to start.")
+    #displaying all players with their respective colors
+    for player in players:
+        print(f"{player.getName():<15} : {player.getColor():>5}")
+    print("Now each player will roll dice to decide who goes first")
+    return players
+
+# Allowing users to claim territories at the start of the game 
+def place_troops(players,emp=False):
+    if emp:
+        print("Claim all empty terrirtories")
+        emp_terr = [_ for _ in TERRITORY_DATA]
+        #Initial place to fill all terittories
+        while len(emp_terr) != 0:
+            for player in players:
+                if len(emp_terr)==0:
+                    players=playerReorder(players, player)
+                    break
+                print(player.getName() + "'s turn")
+                capt_terr = validInput((0,len(TERRITORY_DATA)),"Choose number corresponding to territory you would like to capture?",f"Please choose a number between 1 and {len(TERRITORY_DATA)}.")
+                while not(capt_terr in emp_terr):
+                    capt_terr = validInput((0,len(TERRITORY_DATA)),"Territory already captured, please try again.",f"Please choose a number between 1 and {len(TERRITORY_DATA)} corresponding to an unoccupied territory.")
+                
+                TERRITORY_DATA[capt_terr].changeOwner(player)
+                player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
+                drawMap()
+                emp_terr.remove(capt_terr)            
+        print("All territories occupied, distribute remaining troops to owned territories")
+    #After all are full
+    Done=False
+    while not Done:
+        for player in players:
+            if player.army.getTroopcount("undefined") == 0:
+                Done=True
+                break
+            if len(players)!=1:
+                print(player.getName() + "'s turn")
+                count=1
+            else:
+                print(f"Troops left: {player.army.getTroopcount('undefined')}")
+            capt_terr = validInput((1,27), "Choose number corresponding to territory you would like to add troop(s) to.", "Invalid territory")
+            while TERRITORY_DATA[capt_terr].getOwner() != player:
+                print("You dont own this territory. Choose a number corresponding to a territory that you own and would like to add troop(s) to.")
+                capt_terr = validInput((1,27), "Choose number corresponding to territory you would like to add troop(s) to.", "Invalid territory")
+            if len(players)==1:
+                count=validInput((1,player.army.getTroopcount("undefined")), "How many troops do you want to place. ", "Not a valid number of troops to place. Please only place the amount of troops you have left.")
+            
+            player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], count)
+            drawMap()
+
+# Moving troops from one territory to another 
+def Movetroops(player):
+    start = validInput((0,27), "Which territory would you like to move your troops from? ", "Invalid territory number")
+    while start==0 or TERRITORY_DATA[start] not in player.getTerritories() or player.army.getTroopcount(TERRITORY_DATA[start]) <= 1 :
+        if start == 0:
+            return 0
+        start = validInput((0,27), "You dont own the territory or don't have enough troops. ", "Invalid territory number") 
+    end = validInput((0,27), "Which teritorry would you like to move your troops to? ", "Invalid territory number")
+    while end == 0 or TERRITORY_DATA[end] not in player.getTerritories() or start==end:
+        if end == 0:
+            return 0
+        end = validInput((0,27), "You dont own the territory or it cant be the same as the starting territory. ", "Invalid territory number")      
+    noTroops = validInput((1,player.army.getTroopcount(TERRITORY_DATA[start]) - 1), "How many troops you would like to move? ", "Invalid number of troops")
+    newTd = TERRITORY_DATA.copy()
+    found = False
+    neighset = {start}
+    while found == False and len(neighset) != 0:
+        for terr in neighset.copy():
+            for neighbour in TERRITORY_DATA[terr].getNeighbour():
+                if (TERRITORY_DATA[neighbour] in player.getTerritories()) and (neighbour in newTd):
+                    neighset.add(neighbour)                                       
+            neighset.remove(terr)
+            newTd.pop(terr)
+            if end in neighset:
+                found = True
+    if found == True:
+        player.army.moveTroop(TERRITORY_DATA[start],TERRITORY_DATA[end],noTroops)
+    else:
+        print("No route")
+        return 0
+    drawMap()
+    return 0
+
+#Attacking an enemy territory                
+def Attack(player):
+    playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
+    while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
+        if playerterr==0:
+            return 0
+        if TERRITORY_DATA[playerterr].getOwner()!=player:
+            print("You dont own that terriritory.")
+        elif player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
+            print("You need atleast 2 troops in this terrirory to attack.")
+        playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
+    oppterr=validInput((0,27), "What territory do you want to ATTACK ", "Invalid territory number")
+    while oppterr==0 or TERRITORY_DATA[oppterr].getOwner()==player or (oppterr not in TERRITORY_DATA[playerterr].getNeighbour()):
+        if oppterr==0:
+            return 0
+        if TERRITORY_DATA[oppterr].getOwner()==player:
+            print("You cant attack yourself")
+        elif oppterr not in TERRITORY_DATA[playerterr].getNeighbour():
+            print("This terrirory doesnt neighbour the chosen terrirory used to attack")
+        oppterr=validInput((0,27), "What territory do you want to ATTACK. ", "Invalid territory number")
+    attacking=True
+    while attacking:
+        maxattacktroops=player.army.getTroopcount(TERRITORY_DATA[playerterr])-1
+        if maxattacktroops>3:
+            maxattacktroops=3
+        attackingtroops=validInput((1,maxattacktroops),"How many troops to attack?","Invalid input, ensure you have chosen enough troops such that atleast one remains behind(Maximum of 3 troops at a time).")
+        maxdefendingtroops=TERRITORY_DATA[oppterr].getOwner().army.getTroopcount(TERRITORY_DATA[oppterr])
+        if maxdefendingtroops>2:
+            maxdefendingtroops=2
+        defendingtroops=validInput((1,maxdefendingtroops),f"{TERRITORY_DATA[oppterr].getOwner().getName()}, How many troops to defend?","Invalid input, maximum of 2 at a time, or you may not have the number of troops specified")    
+        attackingdice=rollDice(attackingtroops)
+        defendingdice=rollDice(defendingtroops)
+        results=[[f"Attacker ({player.getName()})",f"Defender ({TERRITORY_DATA[oppterr].getOwner().getName()})","Result"]]
+        while len(attackingdice)<len(defendingdice):
+            attackingdice.append("-")
+        while len(attackingdice)>len(defendingdice):
+            defendingdice.append("-")
+        for roll in range(max(attackingtroops,defendingtroops)):
+            results.append([attackingdice[roll],defendingdice[roll],"Discarded"])
+        stats={"Attacker":0,"Defender":0}#troops lost
+        for roll in range(min(attackingtroops,defendingtroops)):
+            if attackingdice[roll]>defendingdice[roll]:
+                results[roll+1][2] = f"Attacker ({player.getName()}) won"
+                stats["Defender"]+=1
+                TERRITORY_DATA[oppterr].getOwner().army.delTroop(TERRITORY_DATA[oppterr],1)
+            elif attackingdice[roll]==defendingdice[roll]:
+                results[roll+1][2] = "Draw"
+                stats["Attacker"]+=1
+                player.army.delTroop(TERRITORY_DATA[playerterr],1)
+            else:
+                results[roll+1][2] = f"Defender ({TERRITORY_DATA[oppterr].getOwner().getName()}) won"
+                stats["Attacker"]+=1
+                player.army.delTroop(TERRITORY_DATA[playerterr],1)
+        for row in results:
+            print(f"{row[0]:<20} {row[1]:^20} {row[2]:>20}")
+        print("Troops lost")
+        for stat in stats:
+            print(stat, stats[stat])
+        print()
+        if player.army.getTroopcount(TERRITORY_DATA[playerterr])-1==0:
+            print("Cant attack anymore, no more troops left to attack")
+            return 0
+        if TERRITORY_DATA[oppterr].getOwner().army.getTroopcount(TERRITORY_DATA[oppterr])==0:
+            print("Attack won")
+            TERRITORY_DATA[oppterr].changeOwner(player)
+            player.army.moveTroop(TERRITORY_DATA[playerterr],TERRITORY_DATA[oppterr],attackingtroops)
+            return 0
+        drawMap()
+        print()
+        print("Continue attacking?")
+        print("1)Yes")
+        print("2)No")
+        choice=validInput((1,2), "", "Invalid choice, Please enter 1 for yes, 2 for no.")
+        if choice == 2:
+            attacking=False
+            return 0
+                       
+#%%Territory data       
 TERRITORY_DATA = {1:territory('Cross Cancer Institute', 'Red', (155, 130),(2,6)),
                   2:territory('South Field', 'Red', (288, 95),(1,6,3)),
                   3:territory('Lister Centre', 'Red', (485, 120),(2,6,4,14)),
@@ -174,40 +425,9 @@ Colorzones={"Red":[],"Blue":[],"Green":[],"rewards":{"Red":3,"Blue":4,"Green":7}
 for terr in TERRITORY_DATA:
     Colorzones[TERRITORY_DATA[terr].getColorzone]=Colorzones[TERRITORY_DATA[terr].getColorzone()].append(TERRITORY_DATA[terr])
 
-    
-#Prints tutorial
-def tutorial():
-    print("-"*109)
-    print(" "*47+"\033[37mINTRODUCTION\033[0m")
-    print("In the classic 'RISK UoALBERTA‘ game of military strategy, you are battling to conquer the University Campus. To win, you must launch daring attacks, defend yourself on all fronts, and sweep across vast subsections with boldness and cunning. But remember, the dangers, as well as the rewards, are high. Just when the campus is within your grasp, your opponent might strike and take it all away!")
-    print(" "*50+"\033[37mSETUP\033[0m")
-    print("1. Select the number of players (2–6). The number of players determines how many infantry units each player starts with.")
-    print("2. Roll dice. Whoever rolls the highest number takes one Infantry piece from his or her pile and places it onto any territory on the board, thus claiming that territory.")
-    print("3. Everyone in turn places one army onto any unoccupied territory. Continue until all 27 territories have been claimed.")
-    print("4. After all 27 territories are claimed, each player in turn places one additional army onto any territory he or she already occupies. Continue in this way until everyone has run out of armies. There is no limit to the number of armies you may place onto a single territory.")
-    print(" "*50+"\033[37mPLAYING\033[0m")
-    print("Each of your turns consists of three steps, in this order:")
-    print("1. Getting and placing new armies;")
-    print("At the beginning of each turn, you'll add new armies to your territoies based on depending on: no. of territories you occupy and no. of subsection you control")
-    print("")
-    print("2. Choose whether to attack;")
-    print("You may attack an adjacent territory connected to one of your own territories on the map. You must have at least 2 infantry in the attacking territory. Announce both territories and roll the dice against the defending player.")
-    print("Attacker: Roll 1–3 dice, with at least 1 more infantry than the number of dice rolled.")
-    print("Defender: Roll 1–2 dice, with at least 2 infantry to roll 2 dice.")
-    print("Resolve the battle: Compare the highest dice. The lower roll loses 1 infantry; ties go to the defender. If both players rolled multiple dice, compare the next-highest pair as well.")
-    print("You may attack multiple territories or stop attacking at any time. If you choose not to attack, proceed to fortification.")
-    print("In a tie, the defender wins. The attacker can lose a maximum of 2 armies per roll.")
-    print("Capturing territories: After defeating the last defending army, occupy the territory immediately with at least as many armies as dice rolled in your last battle. Always leave at least one army behind in the territory you attacked from.")
-    print("Ending your attack: Stop attacking whenever you wish.")
-    print("3. Fortifying your position.")
-    print("You may end your turn with a free move, even without attacking. Move any number of armies from one territory to one adjacent territory, leaving at least one army behind. Try to reinforce borders where they’ll be useful for future attacks.")
-    print("LETS START: CONQUER THE UoAlberta!")
-    print(" "*47+"\033[37mWINNING\033[0m")
-    print("The winner is the first player to eliminate every opponent by capturing all 27 territories on the board.")
-    print("")
-    print("LETS START: CONQUER THE UoAlberta!")
+#%%Map gen
 
-#map gen
+#map generation + troop placement
 def drawMap():
     players = set()
     for player in TERRITORY_DATA:
@@ -365,7 +585,6 @@ def horse(x,y,color,count):
     plt.plot(x+15,y-50,color,marker = horse_des, ms=9, mew= 0.005, zorder = 3)
     plt.plot(x+45 , y-50, color, marker= f"$x{count}$",ms = 7, zorder=3, mew = 0.5)
 
-    
 def cannon(x,y,color,count):
     cannon_des = [
         (-0.45, -0.21), (0.50, 0.10), (0.57, 0.04), (0.69, 0.08),
@@ -377,222 +596,7 @@ def cannon(x,y,color,count):
     plt.plot(x, y+40, color,marker = cannon_des, ms = 9, zorder = 3)
     plt.plot(x+35 , y+40, color, marker= f"$x{count}$",ms = 7, zorder=3, mew = 0.5)
 
-#initial diceroll to see who starts
-def initialdiceroll(players):
-    #rolling dice to start
-    highroller=None
-    highroll=0
-    draw=False
-    for player in players:
-        roll=rollDice(2)
-        if np.sum(roll)>highroll:
-            draw=False
-            highroll=np.sum(roll)
-            highroller=player
-        elif np.sum(roll)==highroll:
-            draw=True
-            highroller=[player,highroller]
-        print(f"{player.getName()} rolled a {np.sum(roll)}")
-    
-    #rolling dice again if a draw happens
-    while draw:
-        highroll=0
-        print(f"A draw occurred between {highroller[0].getName()} and {highroller[1].getName()}.")
-        print("Rerolling")
-        for player in highroller:
-            roll=rollDice(2)
-            if np.sum(roll)>highroll:
-                if highroll!=0:
-                    draw=False
-                highroll=np.sum(roll)
-                highroller=player
-            elif np.sum(roll)==highroll:
-                highroller=[player,highroller]
-            else:
-                draw=False
-            print(f"{player.getName()} rolled a {np.sum(roll)}")
-            
-            
-    #printing result on who will start
-    print(f"{highroller.getName()} rolled the highest and will start.")
-    return playerReorder(players, highroller)
-#Initial the players 
-def playerInitialise(No_players):
-    colors=["r","b","k","g","y","w"]
-    colorsfull={"w":"White",
-                "y":"Yellow",
-                "g":"Green",
-                "k":"Black",
-                "b":"Blue",
-                "r":"Red"}
-    players=[]
-    Troopspp = 14 #25
 
-    #populating player list and asking for player names
-    plrs = []
-    for plr in range(1,No_players+1):
-        name=validInput("",f"Player {plr} Name:\n","Invalid, please enter a name.")
-        while name in plrs:
-            name=validInput("",f"Please be original Player {plr}, try again:\n","Invalid, please enter a name.")   
-        plrs.append(name)
-        players.append(Player(name , colorsfull[colors.pop()], Troopspp-5*(No_players-2)))
-    print(f"Each player gets {Troopspp-5*(No_players-2)} infantries to start.")
-    #displaying all players with their respective colors
-    for player in players:
-        print(f"{player.getName():<15} : {player.getColor():>5}")
-    print("Now each player will roll dice to decide who goes first")
-    return players
-
-def place_troops(players,emp=False):
-    if emp:
-        print("Claim all empty terrirtories")
-        emp_terr = [_ for _ in TERRITORY_DATA]
-        #Initial place to dill all terittories
-        while len(emp_terr) != 0:
-            for player in players:
-                if len(emp_terr)==0:
-                    players=playerReorder(players, player)
-                    break
-                print(player.getName() + "'s turn")
-                capt_terr = validInput((0,len(TERRITORY_DATA)),"Choose number corresponding to territory you would like to capture?",f"Please choose a number between 1 and {len(TERRITORY_DATA)}.")
-                while not(capt_terr in emp_terr):
-                    capt_terr = validInput((0,len(TERRITORY_DATA)),"Territory already captured, please try again.",f"Please choose a number between 1 and {len(TERRITORY_DATA)} corresponding to an unoccupied territory.")
-                
-                TERRITORY_DATA[capt_terr].changeOwner(player)
-                player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], 1)
-                drawMap()
-                emp_terr.remove(capt_terr)            
-        print("All territories occupied, distribute remaining troops to owned territories")
-    #After all are full
-    Done=False
-    while not Done:
-        for player in players:
-            if player.army.getTroopcount("undefined") == 0:
-                Done=True
-                break
-            if len(players)!=1:
-                print(player.getName() + "'s turn")
-                count=1
-            else:
-                print(f"Troops left: {player.army.getTroopcount('undefined')}")
-            capt_terr = validInput((1,27), "Choose number corresponding to territory you would like to add troop(s) to.", "Invalid territory")
-            while TERRITORY_DATA[capt_terr].getOwner() != player:
-                print("You dont own this territory. Choose a number corresponding to a territory that you own and would like to add troop(s) to.")
-                capt_terr = validInput((1,27), "Choose number corresponding to territory you would like to add troop(s) to.", "Invalid territory")
-            if len(players)==1:
-                count=validInput((1,player.army.getTroopcount("undefined")), "How many troops do you want to place. ", "Not a valid number of troops to place. Please only place the amount of troops you have left.")
-            
-            player.army.moveTroop("undefined", TERRITORY_DATA[capt_terr], count)
-            drawMap()
-
-def Movetroops(player):
-    start = validInput((0,27), "Which territory would you like to move your troops from? ", "Invalid territory number")
-    while start==0 or TERRITORY_DATA[start] not in player.getTerritories() or player.army.getTroopcount(TERRITORY_DATA[start]) <= 1 :
-        if start == 0:
-            return 0
-        start = validInput((0,27), "You dont own the territory or don't have enough troops. ", "Invalid territory number") 
-    end = validInput((0,27), "Which teritorry would you like to move your troops to? ", "Invalid territory number")
-    while end == 0 or TERRITORY_DATA[end] not in player.getTerritories() or start==end:
-        if end == 0:
-            return 0
-        end = validInput((0,27), "You dont own the territory or it cant be the same as the starting territory. ", "Invalid territory number")      
-    noTroops = validInput((1,player.army.getTroopcount(TERRITORY_DATA[start]) - 1), "How many troops you would like to move? ", "Invalid number of troops")
-    newTd = TERRITORY_DATA.copy()
-    found = False
-    neighset = {start}
-    while found == False and len(neighset) != 0:
-        for terr in neighset.copy():
-            for neighbour in TERRITORY_DATA[terr].getNeighbour():
-                if (TERRITORY_DATA[neighbour] in player.getTerritories()) and (neighbour in newTd):
-                    neighset.add(neighbour)                                       
-            neighset.remove(terr)
-            newTd.pop(terr)
-            if end in neighset:
-                found = True
-    if found == True:
-        player.army.moveTroop(TERRITORY_DATA[start],TERRITORY_DATA[end],noTroops)
-    else:
-        print("No route")
-        return 0
-    drawMap()
-    return 0
-                
-def Attack(player):
-    playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
-    while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
-        if playerterr==0:
-            return 0
-        if TERRITORY_DATA[playerterr].getOwner()!=player:
-            print("You dont own that terriritory.")
-        elif player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
-            print("You need atleast 2 troops in this terrirory to attack.")
-        playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
-    oppterr=validInput((0,27), "What territory do you want to ATTACK ", "Invalid territory number")
-    while oppterr==0 or TERRITORY_DATA[oppterr].getOwner()==player or (oppterr not in TERRITORY_DATA[playerterr].getNeighbour()):
-        if oppterr==0:
-            return 0
-        if TERRITORY_DATA[oppterr].getOwner()==player:
-            print("You cant attack yourself")
-        elif oppterr not in TERRITORY_DATA[playerterr].getNeighbour():
-            print("This terrirory doesnt neighbour the chosen terrirory used to attack")
-        oppterr=validInput((0,27), "What territory do you want to ATTACK. ", "Invalid territory number")
-    attacking=True
-    while attacking:
-        maxattacktroops=player.army.getTroopcount(TERRITORY_DATA[playerterr])-1
-        if maxattacktroops>3:
-            maxattacktroops=3
-        attackingtroops=validInput((1,maxattacktroops),"How many troops to attack?","Invalid input, ensure you have chosen enough troops such that atleast one remains behind(Maximum of 3 troops at a time).")
-        maxdefendingtroops=TERRITORY_DATA[oppterr].getOwner().army.getTroopcount(TERRITORY_DATA[oppterr])
-        if maxdefendingtroops>2:
-            maxdefendingtroops=2
-        defendingtroops=validInput((1,maxdefendingtroops),f"{TERRITORY_DATA[oppterr].getOwner().getName()}, How many troops to defend?","Invalid input, maximum of 2 at a time, or you may not have the number of troops specified")    
-        attackingdice=rollDice(attackingtroops)
-        defendingdice=rollDice(defendingtroops)
-        results=[[f"Attacker ({player.getName()})",f"Defender ({TERRITORY_DATA[oppterr].getOwner().getName()})","Result"]]
-        while len(attackingdice)<len(defendingdice):
-            attackingdice.append("-")
-        while len(attackingdice)>len(defendingdice):
-            defendingdice.append("-")
-        for roll in range(max(attackingtroops,defendingtroops)):
-            results.append([attackingdice[roll],defendingdice[roll],"Discarded"])
-        stats={"Attacker":0,"Defender":0}#troops lost
-        for roll in range(min(attackingtroops,defendingtroops)):
-            if attackingdice[roll]>defendingdice[roll]:
-                results[roll+1][2] = f"Attacker ({player.getName()}) won"
-                stats["Defender"]+=1
-                TERRITORY_DATA[oppterr].getOwner().army.delTroop(TERRITORY_DATA[oppterr],1)
-            elif attackingdice[roll]==defendingdice[roll]:
-                results[roll+1][2] = "Draw"
-                stats["Attacker"]+=1
-                player.army.delTroop(TERRITORY_DATA[playerterr],1)
-            else:
-                results[roll+1][2] = f"Defender ({TERRITORY_DATA[oppterr].getOwner().getName()}) won"
-                stats["Attacker"]+=1
-                player.army.delTroop(TERRITORY_DATA[playerterr],1)
-        for row in results:
-            print(f"{row[0]:<20} {row[1]:^20} {row[2]:>20}")
-        print("Troops lost")
-        for stat in stats:
-            print(stat, stats[stat])
-        print()
-        if player.army.getTroopcount(TERRITORY_DATA[playerterr])-1==0:
-            print("Cant attack anymore, no more troops left to attack")
-            return 0
-        if TERRITORY_DATA[oppterr].getOwner().army.getTroopcount(TERRITORY_DATA[oppterr])==0:
-            print("Attack won")
-            TERRITORY_DATA[oppterr].changeOwner(player)
-            player.army.moveTroop(TERRITORY_DATA[playerterr],TERRITORY_DATA[oppterr],attackingtroops)
-            return 0
-        drawMap()
-        print()
-        print("Continue attacking?")
-        print("1)Yes")
-        print("2)No")
-        choice=validInput((1,2), "", "Invalid choice, Please enter 1 for yes, 2 for no.")
-        if choice == 2:
-            attacking=False
-            return 0
-                       
 #%%main
 def main():
     drawMap()
@@ -658,7 +662,7 @@ def main():
     
     print("Game Over")
     print(f"WINNER is {activeplayers[0].getName()}")
-        
+      
 if __name__=="__main__":
     main()
     
