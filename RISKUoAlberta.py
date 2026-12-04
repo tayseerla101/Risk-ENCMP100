@@ -39,44 +39,154 @@ def tutorial():
 #%%Game Functions
 class territory():
     def __init__(self,name,colorzone,pos,neighbour,owner=None):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        name : str
+        colorzone : str
+        pos : tuple(float,float...)
+        neighbour : tuple(int,int...)
+        owner : Player, optional
+             The default is None.
+
+        Returns
+        -------
+        None
+        """
         self.__name=name
         self.__owner=owner
         self.__pos=pos
         self.__colorzone=colorzone
         self.__neighbour=neighbour
     def getOwner(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        Player
+        """
         return self.__owner
     def getColorzone(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        str
+        """
         return self.__colorzone
     def changeOwner(self,newowner):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        newowner : Player
+
+        Returns
+        -------
+        None
+        """
         if self.__owner!=None:
             self.__owner.delTerritory(self)
         self.__owner=newowner
-        self.__owner.addTerrirory(self)
+        self.__owner.addTerritory(self)
     def getNeighbour(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        tuple(int,int,int...)
+        """
         return self.__neighbour
     def getTroopcount(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        int
+        """
         if self.__owner!=None:
             return self.__owner.army.getTroopcount(self)
         else:
             return 0
     def getPos(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        tuple(float,float...)
+        """
         return self.__pos
 
 class army():
     def __init__(self,troopcount):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        troopcount : int
+
+        Returns
+        -------
+        None
+        """
         self.__troops={"undefined":troopcount}
         self.__troopcount=troopcount
     def addTroop(self,territory,count):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        territory : territory
+        count : int
+
+        Returns
+        -------
+        None
+        """
         try:
             self.__troops[territory]+=count
         except KeyError:
             self.__troops[territory]=count
         self.__troopcount+=count
     def delTroop(self,territory,count):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        territory : territory
+        count : int
+
+        Returns
+        -------
+        None
+        """
         self.__troops[territory]-=count
         self.__troopcount-=count
     def moveTroop(self,initialterritory,finalterritory,count):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        initialterritory : territory
+        finalterritory : territory
+        count : int
+
+        Returns
+        -------
+        None
+        """
         try:
             self.__troops[initialterritory]-=count
             self.__troops[finalterritory]+=count
@@ -84,6 +194,17 @@ class army():
             self.__troops[initialterritory]-=count
             self.__troops[finalterritory]=count
     def getTroopcount(self,territory):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        territory : territory
+
+        Returns
+        -------
+        int
+        """
         if territory=="*":
             return self.__troopcount
         else:
@@ -91,20 +212,76 @@ class army():
 
 class Player():
     def __init__(self,name,color,troopcount):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        name : str
+        color : str
+        troopcount : int
+
+        Returns
+        -------
+        None
+        """
         self.__name=name
         self.__color=color
         self.army=army(troopcount)
         self.__territory=[]
     def getName(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        str
+        """
         return self.__name
     def getColor(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        str
+        """
         return self.__color
     def getTerritories(self):
+        """
+        SUMMARY.
+
+        Returns
+        -------
+        list(territory)
+        """
         return self.__territory
-    def addTerrirory(self,territory):
+    def addTerritory(self,territory):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        territory : territory
+
+        Returns
+        -------
+        None
+        """
         self.__territory.append(territory)
         self.army.addTroop(territory, 0)
     def delTerritory(self,territory):
+        """
+        SUMMARY.
+
+        Parameters
+        ----------
+        territory : territory
+
+        Returns
+        -------
+        None
+        """
         self.__territory.remove(territory)
         
 def rollDice(count,descending=True):
@@ -324,7 +501,7 @@ def Attack(player):
         if TERRITORY_DATA[playerterr].getOwner()!=player:
             print("You dont own that terriritory.")
         elif player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
-            print("You need atleast 2 troops in this terrirory to attack.")
+            print("You need atleast 2 troops in this territory to attack.")
         playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number")
     oppterr=validInput((0,27), "What territory do you want to ATTACK ", "Invalid territory number")
     while oppterr==0 or TERRITORY_DATA[oppterr].getOwner()==player or (oppterr not in TERRITORY_DATA[playerterr].getNeighbour()):
@@ -333,7 +510,7 @@ def Attack(player):
         if TERRITORY_DATA[oppterr].getOwner()==player:
             print("You cant attack yourself")
         elif oppterr not in TERRITORY_DATA[playerterr].getNeighbour():
-            print("This terrirory doesnt neighbour the chosen terrirory used to attack")
+            print("This territory doesnt neighbour the chosen territory used to attack")
         oppterr=validInput((0,27), "What territory do you want to ATTACK. ", "Invalid territory number")
     attacking=True
     while attacking:
