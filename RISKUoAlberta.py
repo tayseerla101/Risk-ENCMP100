@@ -303,6 +303,19 @@ def rollDice(count,descending=True):
         return np.sort(rolls).tolist()
 
 def playerReorder(players,nextplayer):
+    """
+
+    Parameters
+    ----------
+    players : list[Player, Player...]
+    nextplayer : TYPE
+        
+
+    Returns
+    -------
+    list[Player,Player...]
+        reordered player list
+    """
     newplayers=[]
     for _ in range(len(players)):
         index=(_+players.index(nextplayer))%len(players)
@@ -363,6 +376,20 @@ def validInput(values,msg,errormsg,rangebool=False,incluisive=True):
 
 #initial diceroll to see who starts
 def initialdiceroll(players):
+    """
+    
+    Parameters
+    ----------
+    players : list[Player,Player...]
+        
+
+    Returns
+    -------
+    players : list[Player,Player...]
+                list reordered
+    highroller : Player
+                    Highest roller 
+    """
     #rolling dice to start
     highroller=None
     highroll=0
@@ -402,6 +429,18 @@ def initialdiceroll(players):
     return playerReorder(players, highroller)
 #Initial the players 
 def playerInitialise(No_players):
+    """
+
+    Parameters
+    ----------
+    No_players : int
+        Number of players
+
+    Returns
+    -------
+    list[Player, Player...]
+        
+    """
     colors=["r","b","k","g","y","w"]
     colorsfull={"w":"White",
                 "y":"Yellow",
@@ -429,6 +468,19 @@ def playerInitialise(No_players):
 
 # Allowing users to claim territories at the start of the game 
 def place_troops(players,emp=False):
+    """
+
+    Parameters
+    ----------
+    players : list[Player, Player...]
+    
+    emp : bool, optional
+        The default is False.
+
+    Returns
+    -------
+    None
+    """
     if emp:
         print("Claim all empty terrirtories")
         emp_terr = [_ for _ in TERRITORY_DATA]
@@ -472,6 +524,17 @@ def place_troops(players,emp=False):
 
 # Moving troops from one territory to another 
 def Movetroops(player):
+    """
+
+    Parameters
+    ----------
+    player : Player
+
+    Returns
+    -------
+    int
+        
+    """
     start = validInput((0,27), "Which territory would you like to move your troops from? ", "Invalid territory number ")
     while start==0 or TERRITORY_DATA[start] not in player.getTerritories() or player.army.getTroopcount(TERRITORY_DATA[start]) <= 1 :
         if start == 0:
@@ -505,6 +568,18 @@ def Movetroops(player):
 
 #Attacking an enemy territory                
 def Attack(player):
+    """
+
+    Parameters
+    ----------
+    player : Player
+        
+
+    Returns
+    -------
+    int
+        
+    """
     playerterr=validInput((0,27), "What territory do you want to USE to attack ", "Invalid territory number ")
     while playerterr==0 or TERRITORY_DATA[playerterr].getOwner()!=player or player.army.getTroopcount(TERRITORY_DATA[playerterr])<2:
         if playerterr==0:
@@ -617,6 +692,15 @@ for terr in TERRITORY_DATA:
 
 #map generation + troop placement
 def drawMap():
+    """
+    Parameters
+    ----------
+    None
+
+    Returns
+    -------
+    None
+    """
     players = set()
     for player in TERRITORY_DATA:
         if TERRITORY_DATA[player].getOwner() != None:
