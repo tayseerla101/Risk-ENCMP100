@@ -1,6 +1,6 @@
 # RISK UoAlberta
 
-A text-based version of the board game *Risk*, played on a map of the University of Alberta campus. Built in Python for ENCMP 100.
+A text and graphic-based version of the board game *Risk*, played on a map of the University of Alberta campus. Built in Python for ENCMP 100.
 
 Players take turns in Spyder's console, and the campus map (drawn with matplotlib) updates to show who owns each territory and how many troops are there.
 
