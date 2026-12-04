@@ -40,7 +40,7 @@ def tutorial():
 class territory():
     def __init__(self,name,colorzone,pos,neighbour,owner=None):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -62,7 +62,7 @@ class territory():
         self.__neighbour=neighbour
     def getOwner(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -71,7 +71,7 @@ class territory():
         return self.__owner
     def getColorzone(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -80,7 +80,7 @@ class territory():
         return self.__colorzone
     def changeOwner(self,newowner):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -96,7 +96,7 @@ class territory():
         self.__owner.addTerritory(self)
     def getNeighbour(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -105,7 +105,7 @@ class territory():
         return self.__neighbour
     def getTroopcount(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -117,7 +117,7 @@ class territory():
             return 0
     def getPos(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -128,7 +128,7 @@ class territory():
 class army():
     def __init__(self,troopcount):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -142,7 +142,7 @@ class army():
         self.__troopcount=troopcount
     def addTroop(self,territory,count):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -160,7 +160,7 @@ class army():
         self.__troopcount+=count
     def delTroop(self,territory,count):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -175,7 +175,7 @@ class army():
         self.__troopcount-=count
     def moveTroop(self,initialterritory,finalterritory,count):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -195,7 +195,7 @@ class army():
             self.__troops[finalterritory]=count
     def getTroopcount(self,territory):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -213,7 +213,7 @@ class army():
 class Player():
     def __init__(self,name,color,troopcount):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -231,7 +231,7 @@ class Player():
         self.__territory=[]
     def getName(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -240,7 +240,7 @@ class Player():
         return self.__name
     def getColor(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -249,7 +249,7 @@ class Player():
         return self.__color
     def getTerritories(self):
         """
-        SUMMARY.
+        
 
         Returns
         -------
@@ -258,7 +258,7 @@ class Player():
         return self.__territory
     def addTerritory(self,territory):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
@@ -272,7 +272,7 @@ class Player():
         self.army.addTroop(territory, 0)
     def delTerritory(self,territory):
         """
-        SUMMARY.
+        
 
         Parameters
         ----------
